@@ -1,0 +1,62 @@
+## Contexte
+
+Coachin est un projet personnel : un coach fitness complet, à qui l'on parle. Le code est public sur [github.com/AmerKone/Coachin](https://github.com/AmerKone/Coachin).
+
+## Problème
+
+Un coach utile doit connaître votre profil et vos séances, répondre à la voix entre deux séries, et ne jamais donner un conseil dangereux. Un chatbot généraliste ne fait aucune des trois choses correctement.
+
+## Architecture
+
+Whisper transcrit la voix. Une API FastAPI passe la demande à un agent LLM qui dispose de 10 outils : il lit et écrit le profil et les séances dans PostgreSQL, et cherche ses conseils dans un corpus indexé dans Pinecone. Avant de sortir, la réponse passe des garde-fous.
+
+<Architecture />
+
+## Décisions et compromis
+
+### La voix d'abord
+
+On ne tape pas entre deux séries. Whisper transcrit avant que l'agent ne lise. Le coût : une étape de plus et sa latence. Le gain : l'usage réel d'un coach.
+
+### Un agent avec des outils, pas un prompt géant
+
+Les 10 outils donnent à l'agent un accès précis aux données : profil, historique, séances. Il n'invente pas ce qu'il peut lire.
+
+### Le RAG pour les conseils
+
+Les conseils viennent d'un corpus indexé dans Pinecone avec LangChain et OpenAI, pas de la mémoire du modèle.
+
+### Deux garde-fous
+
+Des sorties structurées cadrent la forme de chaque réponse. Un classifieur de sécurité LLM arrête les conseils risqués avant qu'ils ne soient prononcés.
+
+## Évaluation et résultats
+
+<Metrics
+  rows={[
+    ["Tests automatisés", "137", "La suite de tests du dépôt, lancée en CI"],
+    ["Conseils bloqués par les garde-fous", "TODO", "Sur un jeu de demandes risquées"],
+    ["Latence voix à voix", "TODO", "De la fin de la phrase au début de la réponse"],
+  ]}
+/>
+
+CI/CD avec Docker, déployé sur AWS.
+
+## Stack
+
+<WhyTable
+  items={[
+    ["Whisper", "La transcription de la voix, avant que l'agent ne lise."],
+    ["FastAPI", "L'API qui porte l'agent et ses outils."],
+    ["Streamlit", "Une interface rapide à construire pour un projet personnel."],
+    ["PostgreSQL", "Le profil et les séances, en données relationnelles simples."],
+    ["LangChain, OpenAI, Pinecone", "Le RAG et le modèle derrière l'agent."],
+    ["Docker, AWS", "Le même conteneur en local et en production."],
+  ]}
+/>
+
+## Et ensuite
+
+- Mesurer la latence voix à voix et la réduire avec une réponse en streaming.
+- Construire un jeu de demandes risquées pour suivre les garde-fous dans le temps.
+- Remplacer Streamlit par une interface mobile.

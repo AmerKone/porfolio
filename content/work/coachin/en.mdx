@@ -1,0 +1,62 @@
+## Context
+
+Coachin is a personal project: a full fitness coach you talk to. The code is public at [github.com/AmerKone/Coachin](https://github.com/AmerKone/Coachin).
+
+## Problem
+
+A useful coach has to know your profile and sessions, answer by voice between sets, and never give dangerous advice. A general chatbot does none of the three properly.
+
+## Architecture
+
+Whisper transcribes the voice. A FastAPI API hands the request to an LLM agent with 10 tools: it reads and writes the profile and sessions in PostgreSQL, and looks up advice in a corpus indexed in Pinecone. Before it goes out, the answer passes the guardrails.
+
+<Architecture />
+
+## Key decisions and trade-offs
+
+### Voice first
+
+Nobody types between sets. Whisper transcribes before the agent reads. The cost: one more step and its latency. The gain: how people actually use a coach.
+
+### An agent with tools, not one giant prompt
+
+The 10 tools give the agent precise access to the data: profile, history, sessions. It does not make up what it can read.
+
+### RAG for the advice
+
+Advice comes from a corpus indexed in Pinecone with LangChain and OpenAI, not from the model's memory.
+
+### Two guardrails
+
+Structured outputs constrain the shape of every answer. An LLM safety classifier stops risky advice before it is spoken.
+
+## Evaluation and results
+
+<Metrics
+  rows={[
+    ["Automated tests", "137", "The repository's test suite, run in CI"],
+    ["Advice blocked by guardrails", "TODO", "On a set of risky requests"],
+    ["Voice-to-voice latency", "TODO", "From the end of the sentence to the start of the reply"],
+  ]}
+/>
+
+CI/CD with Docker, deployed on AWS.
+
+## Stack
+
+<WhyTable
+  items={[
+    ["Whisper", "Speech to text, before the agent reads."],
+    ["FastAPI", "The API that carries the agent and its tools."],
+    ["Streamlit", "A fast interface to build for a personal project."],
+    ["PostgreSQL", "Profile and sessions, as plain relational data."],
+    ["LangChain, OpenAI, Pinecone", "The RAG and the model behind the agent."],
+    ["Docker, AWS", "The same container locally and in production."],
+  ]}
+/>
+
+## What I'd do next
+
+- Measure voice-to-voice latency and cut it with a streamed reply.
+- Build a set of risky requests to track the guardrails over time.
+- Replace Streamlit with a mobile interface.

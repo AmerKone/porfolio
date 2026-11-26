@@ -1,2 +1,7 @@
 node_modules/
 CLAUDE.md
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/

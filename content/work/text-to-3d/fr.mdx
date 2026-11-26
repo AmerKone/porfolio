@@ -1,0 +1,62 @@
+## Contexte
+
+À l'EFREI, d'avril à septembre 2025, j'ai construit un système qui transforme une description en langage naturel en modèle 3D. On écrit « une table basse ronde à trois pieds » et on obtient un maillage exportable.
+
+## Problème
+
+Demander directement à un LLM d'écrire un script Blender donne deux types d'échecs : des scripts qui plantent, et des scripts qui tournent mais produisent un maillage invalide (trous, faces retournées, mauvaises cotes). Il fallait une génération contrôlée et une vérification qui ne dépende pas du modèle.
+
+## Architecture
+
+Quatre agents LangGraph se partagent le travail : planifier, générer, valider, corriger. Quand la validation échoue, les erreurs repartent vers le générateur.
+
+<Architecture />
+
+## Décisions et compromis
+
+### Un état partagé typé
+
+Un schéma Pydantic porte tout l'état du graphe : la requête, le plan, les paramètres géométriques, les objets générés et les erreurs de validation. Chaque nœud le lit et le met à jour. Le coût : un schéma à faire évoluer avec le projet. Le gain : les agents se coordonnent sur des données, pas sur du texte libre, et une erreur est un champ qu'on peut relire.
+
+### Des outils plutôt que des scripts libres
+
+Le générateur n'écrit pas de code Blender. Il appelle une bibliothèque de fonctions `bpy` exposées comme outils : création et transformation d'objets, modificateurs, export. Les arguments sont validés par Pydantic avant l'appel. Le modèle peut faire moins de choses, mais ce qu'il fait marche.
+
+### Une validation déterministe
+
+Trimesh vérifie que le maillage est manifold, étanche et aux bonnes dimensions. Le modèle ne juge pas son propre travail.
+
+### La boucle de correction
+
+Les erreurs détectées sont écrites dans l'état partagé. Le correcteur les lit et relance la génération avec ce qu'il faut changer.
+
+## Évaluation et résultats
+
+<Metrics
+  rows={[
+    ["Maillages valides au premier essai", "TODO", "Part des requêtes qui passent Trimesh sans correction"],
+    ["Maillages valides après correction", "TODO", "Part des requêtes qui passent après la boucle"],
+    ["Temps moyen par modèle", "TODO", "De la requête à l'export"],
+  ]}
+/>
+
+Le système est servi par une API FastAPI, conteneurisé avec Docker et versionné sur Git et GitHub.
+
+## Stack
+
+<WhyTable
+  items={[
+    ["LangGraph", "Les boucles de correction sont des arêtes du graphe, pas des if imbriqués."],
+    ["LangChain, OpenAI", "Les appels de modèle et le binding des outils."],
+    ["Pydantic", "L'état partagé et les arguments des outils, typés et validés."],
+    ["Blender bpy", "Un vrai moteur 3D, piloté par des fonctions bornées."],
+    ["Trimesh", "Des contrôles géométriques reproductibles."],
+    ["FastAPI, Docker", "Une API qu'on lance partout de la même façon."],
+  ]}
+/>
+
+## Et ensuite
+
+- Borner la boucle de correction par un budget explicite et le rendre visible.
+- Construire un jeu de requêtes de référence pour mesurer chaque changement de prompt.
+- Ajouter une vérification visuelle du rendu en plus des contrôles géométriques.

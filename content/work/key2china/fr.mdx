@@ -1,0 +1,82 @@
+## Contexte
+
+Key2China accompagne des entreprises européennes qui veulent entrer sur le marché chinois. Ses équipes travaillent sur des documents lourds : études de marché, rapports, scans, tableaux de chiffres.
+
+J'y étais le seul AI Engineer, dans une équipe pluridisciplinaire de 7 personnes, en freelance et à distance, de novembre 2025 à octobre 2026. Les données du client restent abstraites sur cette page.
+
+## Problème
+
+Les questions mélangent deux sources : le texte des documents et des chiffres stockés en base. Un RAG classique tient mal les deux à la fois.
+
+- Les documents sont multimodaux : scans, tableaux, figures, mises en page complexes.
+- Les chiffres doivent venir de la base, pas d'un passage de texte approché.
+- Chaque réponse doit être vérifiable, donc citée jusqu'à la page, au tableau ou à la figure.
+- Les données ne sortent pas de l'infrastructure du client.
+
+## Architecture
+
+Un orchestrateur LangGraph lit la question et choisit les agents à appeler. L'agent RAG cherche dans les documents, l'agent SQL interroge la base. L'orchestrateur recoupe leurs résultats et rédige une réponse sourcée.
+
+<Architecture />
+
+## Décisions et compromis
+
+### Auto-héberger le LLM
+
+Mistral Small 3.1, servi par vLLM, plutôt qu'une API externe. Le coût : gérer l'inférence, le matériel et les mises à jour. Le gain : les documents ne quittent jamais l'infrastructure du client, et le modèle ne change pas sans qu'on le décide.
+
+### Recherche hybride plutôt que dense seule
+
+Les questions citent des codes, des marques, des références de normes. Les vecteurs denses les ratent souvent. Qdrant combine vecteurs denses et BM25, puis un reranker trie. Un peu plus de latence, beaucoup moins de passages hors sujet.
+
+### Un agent SQL qui choisit au lieu d'écrire
+
+Le modèle ne génère pas de SQL. L'agent dispose de requêtes paramétrées prédéfinies, exposées comme outils via MCP et exécutées avec un rôle en lecture seule sur des vues dédiées. On perd en souplesse : une nouvelle question demande parfois une nouvelle requête. On gagne une surface d'attaque minuscule et des résultats prévisibles.
+
+### MCP entre les agents et les intégrations
+
+Les outils vivent dans des serveurs MCP. Changer de base ou ajouter une source ne touche pas au graphe.
+
+### Ingestion multimodale
+
+Parsing, OCR, segmentation selon la structure du document, extraction par modèle de vision pour les tableaux et les figures, puis normalisation Pydantic. C'est l'étape la plus longue à construire, et celle qui rend la citation précise possible.
+
+### Un prompt par agent
+
+Un prompt système par agent, un routage d'outils explicite, des sorties structurées et des règles de citation. Le but : limiter les hallucinations là où elles coûtent le plus, dans les chiffres.
+
+## Évaluation et résultats
+
+J'ai construit un jeu d'évaluation dédié avant d'optimiser quoi que ce soit. Chaque expérience est suivie dans MLflow : paramètres, métriques, versions de prompt et de modèle.
+
+<Metrics
+  rows={[
+    ["recall@k", "TODO", "Le bon passage est-il dans les k premiers résultats ?"],
+    ["MRR", "TODO", "À quel rang arrive le premier bon passage ?"],
+    ["Fidélité", "TODO", "La réponse dit-elle seulement ce que disent ses sources ?"],
+    ["Exactitude", "TODO", "Les chiffres et les faits sont-ils justes ?"],
+  ]}
+/>
+
+Le système tourne on-premise : services FastAPI conteneurisés avec Docker, CI/CD GitHub Actions, tests automatisés et monitoring.
+
+## Stack
+
+<WhyTable
+  items={[
+    ["LangGraph", "Un graphe explicite : on sait quel agent a été appelé, avec quel état."],
+    ["Mistral Small 3.1", "Un modèle ouvert, assez petit pour être auto-hébergé."],
+    ["vLLM", "Le serveur d'inférence qui sert le modèle chez le client."],
+    ["MCP", "Les agents ne connaissent pas les intégrations qu'ils appellent."],
+    ["Qdrant + BM25", "Vecteurs denses et BM25 dans un seul moteur de recherche."],
+    ["Pydantic", "Un seul schéma pour tout ce qui sort de l'ingestion et des agents."],
+    ["MLflow", "Comparer deux versions de prompt sur les mêmes questions."],
+    ["FastAPI, Docker, GitHub Actions", "Des services testés et déployables on-premise sans surprise."],
+  ]}
+/>
+
+## Et ensuite
+
+- Ajouter un juge LLM calibré sur un échantillon annoté à la main, pour suivre la fidélité en continu.
+- Montrer à l'utilisateur la trace du graphe, pas seulement les sources.
+- Mettre en cache les recherches des questions les plus fréquentes.

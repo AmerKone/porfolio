@@ -1,0 +1,62 @@
+## Context
+
+At EFREI, from April to September 2025, I built a system that turns a plain-language description into a 3D model. You write "a round coffee table with three legs" and get an exportable mesh.
+
+## Problem
+
+Asking an LLM to write a Blender script directly fails in two ways: scripts that crash, and scripts that run but produce an invalid mesh (holes, flipped faces, wrong dimensions). It needed controlled generation and a check that does not depend on the model.
+
+## Architecture
+
+Four LangGraph agents split the work: plan, generate, validate, correct. When validation fails, the errors flow back to the generator.
+
+<Architecture />
+
+## Key decisions and trade-offs
+
+### A typed shared state
+
+One Pydantic schema carries the whole graph state: the request, the plan, geometric parameters, generated objects and validation errors. Every node reads and updates it. The cost: a schema to evolve with the project. The gain: agents coordinate on data, not free text, and an error is a field you can read back.
+
+### Tools, not free-form scripts
+
+The generator never writes Blender code. It calls a library of `bpy` functions exposed as tools: object creation and transformation, modifiers, export. Arguments are validated by Pydantic before each call. The model can do fewer things, but what it does works.
+
+### Deterministic validation
+
+Trimesh checks that the mesh is manifold, watertight and to size. The model never grades its own work.
+
+### The correction loop
+
+Detected errors are written into the shared state. The corrector reads them and restarts generation with what needs to change.
+
+## Evaluation and results
+
+<Metrics
+  rows={[
+    ["Valid meshes, first try", "TODO", "Share of requests that pass Trimesh with no correction"],
+    ["Valid meshes after correction", "TODO", "Share of requests that pass after the loop"],
+    ["Mean time per model", "TODO", "From request to export"],
+  ]}
+/>
+
+The system is served through a FastAPI API, containerised with Docker and versioned with Git and GitHub.
+
+## Stack
+
+<WhyTable
+  items={[
+    ["LangGraph", "Correction loops are edges in the graph, not nested ifs."],
+    ["LangChain, OpenAI", "Model calls and tool binding."],
+    ["Pydantic", "Shared state and tool arguments, typed and validated."],
+    ["Blender bpy", "A real 3D engine, driven through bounded functions."],
+    ["Trimesh", "Reproducible geometric checks."],
+    ["FastAPI, Docker", "An API that runs the same way everywhere."],
+  ]}
+/>
+
+## What I'd do next
+
+- Bound the correction loop with an explicit budget, and surface it.
+- Build a reference set of requests to measure every prompt change.
+- Add a visual check of the render on top of the geometric checks.

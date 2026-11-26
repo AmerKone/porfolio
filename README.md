@@ -1,71 +1,40 @@
-# Portfolio
+# ameurkaouane.com
 
-Static site, no build step. Open `index.html` in a browser or push to GitHub Pages.
+Personal portfolio of Ameur Kaouane, AI Engineer (agents and RAG), Paris.
+Next.js (App Router) + TypeScript + Tailwind CSS, Motion, GSAP + ScrollTrigger, Lenis. Deploys to Vercel with zero config.
 
-```
-index.html            shell of the page (head, nav, language toggle)
-css/style.css         all styles
-assets/portrait.jpg   photo
-data/profile.js       name, intro, buttons, hero trace, nav, education, contact
-data/experiences.js   jobs and missions
-data/projects.js      personal projects (Coachin, MCP Agent, SentimentAI)
-data/skills.js        the Toolbox chips
-js/render.js          builds the page from /data (no content inside)
-js/main.js            language toggle, scroll progress, nav highlight
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run typecheck
 ```
 
-Every text can be a plain string (same in both languages) or `{ en: "...", fr: "..." }`.
-HTML like `<strong>` is allowed inside strings.
+## Edit the content
 
-## Add an experiences
+| What | Where |
+|---|---|
+| Every piece of copy on the home page (FR and EN), the hero network, the case-study maps and call-outs | `content/site.ts` |
+| Case-study text | `content/work/<slug>/fr.mdx` and `en.mdx` |
+| Your CVs | add `public/cv-fr.pdf` and `public/cv-en.pdf` |
 
-Open `data/experiences.js` and add an object to `items` (newest first).
+- French lives at `/`, English at `/en`. Every text in `site.ts` is `{ fr, en }`.
+- In MDX, `<Architecture />` draws that case's network with its numbered call-outs; `<Metrics rows={[...]} />` is the evaluation table; `<WhyTable items={[...]} />` is the stack table.
+- **Never invent a number.** Write `"TODO"` as a value and the site shows a red "À compléter" stamp instead.
+- Section headings (`## ...`) in a case study become the numbered stops of its route; keys 1 to 7 jump to them.
 
-**Compact row** (shown under "More projects and earlier roles"):
+## Structure
 
-```js
-{
-  id: "acme",
-  featured: false,
-  company: "Acme",
-  location: { en: "Lyon", fr: "Lyon" },
-  period: { en: "Jan 2026 – Jun 2026", fr: "Jan 2026 – Juin 2026" },
-  title: { en: "AI Engineer", fr: "Ingénieur IA" },
-  text: { en: "What you did, in two or three sentences.", fr: "Ce que vous avez fait." },
-  stack: "Python · LangGraph · Docker"
-},
+```
+app/[lang]/page.tsx               home (01 to 07)
+app/[lang]/work/[slug]/page.tsx   case-study template
+app/[lang]/**/opengraph-image.tsx dynamic OG images
+components/                       HeroNetwork (signature graph), CaseHeader, Architecture, WorkIndex, Nav, ...
+content/                          all copy
 ```
 
-**Full case study** (shown in the "Work" section): same fields plus `featured: true`, a `role`
-line, `intro` paragraphs, `simple` bullets (plain language, always visible under "In short"),
-and the technical part shown behind the "See the technical work" button: `built` bullets,
-and optionally `facts`, `diagram`, `tools` and `stack`.
-Copy the Key2China or WiXar object and edit it. Fields you leave out are simply not displayed.
+## Deploy
 
-```js
-{
-  id: "acme",
-  featured: true,
-  company: "Acme",
-  title: { en: "Acme: support assistant", fr: "Acme : assistant support" },
-  period: { en: "Jan 2026 – Present", fr: "Jan 2026 – Aujourd'hui" },
-  location: { en: "Lyon, remote", fr: "Lyon, à distance" },
-  role: { en: "AI Engineer · team of 4", fr: "Ingénieur IA · équipe de 4" },
-  intro: [ { en: "Paragraph 1", fr: "Paragraphe 1" }, { en: "Paragraph 2", fr: "Paragraphe 2" } ],
-  simple: [ { en: "What it does, for a non-technical reader.", fr: "Ce que ça fait, pour un lecteur non technique." } ],
-  built: [ { en: "<strong>Thing</strong> you built.", fr: "<strong>Chose</strong> construite." } ],
-  stack: [
-    { tech: "LangGraph", kind: "agent", tag: "orchestration",
-      because: { en: "Why it is there.", fr: "Pourquoi elle est là." } }
-  ]
-},
-```
-
-`kind` is `"agent"` (violet) or `"data"` (teal). A `diagram` is an inline SVG string with a
-`labels` map for the French version of its text; see the existing ones.
-
-## Add a project
-
-Same idea in `data/projects.js`. `featured: false` gives a card; `featured: true` gives the
-project its own section (like Coachin). To add that section to the top menu, add
-`{ label: "Name", href: "#<id>" }` to `nav` in `data/profile.js`.
+Import the repository in Vercel, then point `ameurkaouane.com` at the Vercel project (Domains settings). The old GitHub Pages workflow and `CNAME` were removed in the rebuild.

@@ -1,0 +1,82 @@
+## Context
+
+Key2China helps European companies enter the Chinese market. Its teams work through heavy documents: market studies, reports, scans, tables of figures.
+
+I was the only AI engineer in a multidisciplinary team of 7, freelance and remote, from November 2025 to October 2026. Client data stays abstract on this page.
+
+## Problem
+
+The questions mix two sources: the text of the documents and figures stored in a database. A standard RAG pipeline handles both badly.
+
+- The documents are multimodal: scans, tables, figures, complex layouts.
+- Figures have to come from the database, not from a passage that is roughly right.
+- Every answer has to be checkable, so it is cited down to the page, table or figure.
+- Data never leaves the client's infrastructure.
+
+## Architecture
+
+A LangGraph orchestrator reads the question and picks the agents to call. The RAG agent searches the documents, the SQL agent queries the database. The orchestrator cross-checks their results and writes a sourced answer.
+
+<Architecture />
+
+## Key decisions and trade-offs
+
+### Self-host the LLM
+
+Mistral Small 3.1, served by vLLM, rather than an external API. The cost: running inference, hardware and updates. The gain: documents never leave the client's infrastructure, and the model never changes unless we decide it should.
+
+### Hybrid search, not dense only
+
+Questions mention codes, brands, standard references. Dense vectors often miss them. Qdrant combines dense vectors and BM25, then a reranker sorts. A little more latency, far fewer off-topic passages.
+
+### A SQL agent that picks instead of writing
+
+The model does not generate SQL. The agent gets predefined parameterized queries, exposed as tools through MCP and run under a read-only role on dedicated views. We lose flexibility: a new kind of question sometimes needs a new query. We gain a tiny attack surface and predictable results.
+
+### MCP between agents and integrations
+
+Tools live in MCP servers. Swapping a database or adding a source does not touch the graph.
+
+### Multimodal ingestion
+
+Parsing, OCR, segmentation by document structure, vision-model extraction for tables and figures, then Pydantic normalization. It was the longest stage to build, and the one that makes precise citations possible.
+
+### One prompt per agent
+
+A system prompt per agent, explicit tool routing, structured outputs and citation rules. The aim: limit hallucinations where they cost the most, in the figures.
+
+## Evaluation and results
+
+I built a dedicated evaluation set before optimising anything. Every experiment is tracked in MLflow: parameters, metrics, prompt and model versions.
+
+<Metrics
+  rows={[
+    ["recall@k", "TODO", "Is the right passage in the top k results?"],
+    ["MRR", "TODO", "At what rank does the first right passage appear?"],
+    ["Faithfulness", "TODO", "Does the answer say only what its sources say?"],
+    ["Exactness", "TODO", "Are the figures and facts correct?"],
+  ]}
+/>
+
+The system runs on-premise: containerised FastAPI services with Docker, GitHub Actions CI/CD, automated tests and monitoring.
+
+## Stack
+
+<WhyTable
+  items={[
+    ["LangGraph", "An explicit graph: you know which agent ran, with which state."],
+    ["Mistral Small 3.1", "An open model, small enough to self-host."],
+    ["vLLM", "The inference server that runs the model on the client's side."],
+    ["MCP", "Agents never know which integration sits behind a tool."],
+    ["Qdrant + BM25", "Dense vectors and BM25 in a single search engine."],
+    ["Pydantic", "One schema for everything that leaves ingestion and the agents."],
+    ["MLflow", "Compare two prompt versions on the same questions."],
+    ["FastAPI, Docker, GitHub Actions", "Tested services that deploy on-premise without surprises."],
+  ]}
+/>
+
+## What I'd do next
+
+- Add an LLM judge calibrated on a hand-labelled sample, to track faithfulness continuously.
+- Show users the graph trace, not only the sources.
+- Cache retrieval for the most frequent questions.

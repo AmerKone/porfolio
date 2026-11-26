@@ -1,0 +1,233 @@
+import Link from "next/link";
+import { also, contact, cvHref, experience, hero, principles, sections, stack, ui, work, type Lang } from "@/content/site";
+import { href, t } from "@/lib/i18n";
+import Nav from "@/components/Nav";
+import HeroNetwork from "@/components/HeroNetwork";
+import WorkIndex from "@/components/WorkIndex";
+import Magnetic from "@/components/Magnetic";
+import { Cancel } from "@/components/Stamps";
+import { ParisClock } from "@/components/useParisTime";
+import { Arrow, Download, LegendCapsule, LegendStamp, LegendTube } from "@/components/icons";
+
+const num = (id: string) => sections.find((s) => s.id === id)!.n;
+
+function Head({ id, title, intro, lang }: { id: string; title: { fr: string; en: string }; intro?: { fr: string; en: string }; lang: Lang }) {
+  return (
+    <div className="sec-head">
+      <span className="num" aria-hidden="true">
+        {num(id)}
+      </span>
+      <h2 id={`${id}-title`}>{t(title, lang)}</h2>
+      {intro && <p>{t(intro, lang)}</p>}
+    </div>
+  );
+}
+
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = (await params).lang as Lang;
+  const other: Lang = lang === "fr" ? "en" : "fr";
+
+  return (
+    <>
+      <Nav lang={lang} home altHref={href(other, "/")} />
+      <main id="main">
+        {/* 01 — the network and the message card */}
+        <section id="accueil" className="hero" aria-labelledby="name">
+          <div className="hero-map">
+            <div className="head mono">
+              <b>{t(hero.mapTitle, lang).toUpperCase()}</b>
+              <span>{t(hero.mapCaption, lang)}</span>
+            </div>
+            <HeroNetwork lang={lang} />
+            <div className="legend mono">
+              <span>
+                <LegendTube />
+                {t(hero.legend.tube, lang)}
+              </span>
+              <span>
+                <LegendCapsule />
+                {t(hero.legend.capsule, lang)}
+              </span>
+              <span className="red">
+                <LegendStamp />
+                {t(hero.legend.stamp, lang)}
+              </span>
+            </div>
+          </div>
+
+          <div className="letter">
+            <Cancel />
+            <h1 id="name">
+              {hero.name.map((w) => (
+                <span className="line" key={w}>
+                  <span>{w}</span>
+                </span>
+              ))}
+            </h1>
+            <p className="pos">{t(hero.positioning, lang)}</p>
+            <div className="who">
+              <b>{t(hero.role, lang)}</b>
+              <span className="mono block">{t(hero.company, lang)}</span>
+              <span className="mono block">{t(hero.since, lang)}</span>
+              <span className="status mono">
+                <i aria-hidden="true" />
+                {t(hero.status, lang)}
+              </span>
+            </div>
+            <div className="cta">
+              <Magnetic href={cvHref[lang]} className="btn primary" download>
+                <Download />
+                {t(hero.cv, lang)}
+              </Magnetic>
+              <Magnetic href="#contact" className="btn">
+                {t(hero.write, lang)}
+                <Arrow />
+              </Magnetic>
+            </div>
+            <div className="foot mono">
+              <span>{t(hero.form, lang)}</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 02 — selected work */}
+        <section id="travaux" className="sec" aria-labelledby="travaux-title">
+          <div className="wrap py-24 md:py-32">
+            <Head id="travaux" title={work.title} intro={work.intro} lang={lang} />
+            <WorkIndex lang={lang} />
+          </div>
+        </section>
+
+        {/* 03 — experience, in order */}
+        <section id="parcours" className="sec" aria-labelledby="parcours-title">
+          <div className="wrap py-20 md:py-28">
+            <Head id="parcours" title={experience.title} intro={experience.intro} lang={lang} />
+            <ol className="log list-none p-0">
+              {experience.items.map((x) => (
+                <li key={x.company}>
+                  <span className="date">{t(x.dates, lang)}</span>
+                  <div>
+                    <h3>{x.company}</h3>
+                    <p className="meta">
+                      {t(x.role, lang)}
+                      <br />
+                      {[t(x.where, lang), t(x.type, lang)].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
+                  <div className="txt">
+                    <p>{t(x.text, lang)}</p>
+                    {x.slug && (
+                      <Link href={href(lang, `/work/${x.slug}`)}>
+                        {t(ui.readCase, lang)}
+                        <Arrow />
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 04 — how I work */}
+        <section id="methode" className="sec" aria-labelledby="methode-title">
+          <div className="wrap py-24 md:py-36">
+            <Head id="methode" title={principles.title} lang={lang} />
+            <ol className="rules list-none p-0">
+              {principles.items.map((p) => (
+                <li key={p.title.fr}>
+                  <h3>{t(p.title, lang)}</h3>
+                  <div>
+                    <p>{t(p.text, lang)}</p>
+                    <span className="slip">{t(p.example, lang)}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 05 — stack, as plain text */}
+        <section id="stack" className="sec" aria-labelledby="stack-title">
+          <div className="wrap py-20 md:py-24">
+            <Head id="stack" title={stack.title} lang={lang} />
+            <dl className="tariff">
+              {stack.groups.map((g) => (
+                <div key={g.name.en}>
+                  <dt>{t(g.name, lang)}</dt>
+                  <dd>{t(g.items, lang)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* 06 — also built */}
+        <section id="aussi" className="sec" aria-labelledby="aussi-title">
+          <div className="wrap py-20 md:py-24">
+            <Head id="aussi" title={also.title} lang={lang} />
+            <div className="also">
+              {also.items.map((a) => (
+                <article key={a.name}>
+                  <h3>{a.name}</h3>
+                  <p>{t(a.text, lang)}</p>
+                  <span className="mono">{a.stack}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 07 — contact */}
+        <section id="contact" className="sec contact" aria-labelledby="contact-title">
+          <div className="wrap pt-24 pb-20 md:pt-36 md:pb-28">
+            <Head id="contact" title={contact.title} intro={contact.text} lang={lang} />
+            <a className="big" href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+            <div className="envelope">
+              <dl>
+                <div>
+                  <dt>{t(contact.to, lang)}</dt>
+                  <dd>
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </dd>
+                </div>
+                {contact.links.map((l) => (
+                  <div key={l.href}>
+                    <dt>{t(l.label, lang)}</dt>
+                    <dd>
+                      <a href={l.href} target="_blank" rel="noreferrer">
+                        {l.value}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+                <div>
+                  <dt>{t(contact.cvLabel, lang)}</dt>
+                  <dd>
+                    <a href={cvHref[lang]} download>
+                      {t(contact.cvValue, lang)}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t(ui.parisTime, lang)}</dt>
+                  <dd>
+                    <ParisClock />
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="footer">
+        <div className="wrap">
+          <span>{t(ui.signed, lang)}</span>
+          <span>{t(ui.updated, lang)}</span>
+        </div>
+      </footer>
+    </>
+  );
+}
