@@ -26,6 +26,8 @@ export type MapNode = {
   /** hero only: the word printed on the hop stamp, and the one-line explanation */
   hop?: T;
   explain?: T;
+  /** hero only: the line this bureau prints on the trace receipt */
+  note?: T;
   /** hero only: where the hop stamp lands, relative to the node */
   stamp?: [number, number];
   /** case studies: why this piece is there (rendered as a numbered call-out) */
@@ -38,8 +40,9 @@ export type TubeMap = { w: number; h: number; axis: "h" | "v"; nodes: MapNode[];
 
 const heroNodes = {
   user: {
+    note: { fr: "question reçue", en: "question received" },
     label: { fr: "Utilisateur", en: "User" },
-    sub: { fr: "bureau de dépôt", en: "drop-off" },
+    sub: { fr: "pose la question", en: "asks the question" },
     hop: { fr: "dépôt", en: "drop-off" },
     explain: {
       fr: "Une question métier en langage naturel. Elle entre dans le graphe avec le contexte de la session.",
@@ -47,6 +50,7 @@ const heroNodes = {
     },
   },
   orch: {
+    note: { fr: "envoie à", en: "dispatches to" },
     label: { fr: "Orchestrateur", en: "Orchestrator" },
     sub: { fr: "LangGraph · bureau central", en: "LangGraph · central bureau" },
     hop: { fr: "routage", en: "routing" },
@@ -56,6 +60,7 @@ const heroNodes = {
     },
   },
   rag: {
+    note: { fr: "recherche hybride, puis rerank", en: "hybrid search, then rerank" },
     label: { fr: "Agent RAG", en: "RAG agent" },
     sub: { fr: "Qdrant · dense + BM25", en: "Qdrant · dense + BM25" },
     hop: { fr: "recherche", en: "retrieval" },
@@ -65,6 +70,7 @@ const heroNodes = {
     },
   },
   sql: {
+    note: { fr: "requête paramétrée, lecture seule", en: "parameterized query, read-only" },
     label: { fr: "Agent SQL", en: "SQL agent" },
     sub: { fr: "vues en lecture seule", en: "read-only views" },
     hop: { fr: "requête", en: "query" },
@@ -74,6 +80,7 @@ const heroNodes = {
     },
   },
   mcp: {
+    note: { fr: "outil appelé via MCP", en: "tool called over MCP" },
     label: { fr: "Outils MCP", en: "MCP tools" },
     sub: { fr: "serveurs découplés", en: "decoupled servers" },
     hop: { fr: "outil", en: "tool call" },
@@ -83,6 +90,7 @@ const heroNodes = {
     },
   },
   ans: {
+    note: { fr: "réponse citée : page, tableau, figure", en: "cited answer: page, table, figure" },
     label: { fr: "Réponse sourcée", en: "Sourced answer" },
     sub: { fr: "page · tableau · figure", en: "page · table · figure" },
     hop: { fr: "distribution", en: "delivery" },
@@ -121,31 +129,31 @@ export const hero = {
   role: { fr: "AI Engineer · AI Agents & RAG", en: "AI Engineer · AI Agents & RAG" },
   company: { fr: "chez CACEIS, Paris", en: "at CACEIS, Paris" },
   status: { fr: "En poste · ouvert à l'échange", en: "At CACEIS · open to talk" },
-  experience: {
-    fr: "Plus de 3 ans sur des systèmes d'IA générative en production.",
-    en: "3+ years on generative AI systems in production.",
-  },
   form: { fr: "Petit bleu · N° 001 · Paris", en: "Petit bleu · No. 001 · Paris" },
   since: { fr: "3+ ans en production", en: "3+ years in production" },
   cv: { fr: "Télécharger le CV", en: "Download my CV" },
+  /** shown instead while public/cv-<lang>.pdf is missing */
+  cvAsk: { fr: "Demander le CV", en: "Ask for my CV" },
   write: { fr: "M'écrire", en: "Write to me" },
   mapTitle: { fr: "Réseau", en: "Network" },
   mapCaption: {
-    fr: "Une requête, de la question à la réponse sourcée. Cliquez un bureau.",
-    en: "One request, from question to sourced answer. Click a bureau.",
+    fr: "Le trajet d'une question jusqu'à la réponse sourcée. Cliquez sur une étape.",
+    en: "How one question travels to a sourced answer. Click a step.",
   },
   legend: {
     tube: { fr: "tube : message entre agents", en: "tube: message between agents" },
     capsule: { fr: "capsule : requête en transit", en: "capsule: request in transit" },
-    stamp: { fr: "cachet : heure de passage, à Paris", en: "stamp: time of passage, Paris time" },
+    stamp: { fr: "cachet : heure de passage à Paris", en: "stamp: when each step ran, Paris time" },
   },
   close: { fr: "Fermer", en: "Close" },
-  /** The capsule takes one branch per run, in this order. */
-  routes: [
-    ["user", "orch", "rag", "ans"],
-    ["user", "orch", "sql", "ans"],
-    ["user", "orch", "mcp", "ans"],
+  /** Each run the orchestrator fans out to these branches, in parallel. */
+  fanouts: [
+    ["rag", "sql"],
+    ["rag"],
+    ["sql", "mcp"],
+    ["rag", "sql", "mcp"],
   ],
+  receiptTitle: { fr: "Trace", en: "Trace" },
   desktop: {
     w: 1040,
     h: 700,
@@ -185,7 +193,7 @@ export const sections = [
   { n: "03", id: "parcours", label: { fr: "Parcours", en: "Experience" } },
   { n: "04", id: "methode", label: { fr: "Méthode", en: "How I work" } },
   { n: "05", id: "stack", label: { fr: "Stack", en: "Stack" } },
-  { n: "06", id: "aussi", label: { fr: "Aussi", en: "Also built" } },
+  { n: "06", id: "aussi", label: { fr: "Aussi construit", en: "Also built" } },
   { n: "07", id: "contact", label: { fr: "Contact", en: "Contact" } },
 ] as const;
 
@@ -200,11 +208,12 @@ export const ui = {
   todo: { fr: "À compléter", en: "To fill in" },
   readCase: { fr: "Lire l'étude", en: "Read the case study" },
   back: { fr: "Tous les travaux", en: "All work" },
-  prev: { fr: "Bureau précédent", en: "Previous bureau" },
-  next: { fr: "Bureau suivant", en: "Next bureau" },
+  prev: { fr: "Étude précédente", en: "Previous case study" },
+  next: { fr: "Étude suivante", en: "Next case study" },
   route: { fr: "Itinéraire", en: "Route" },
   whyTitle: { fr: "Pourquoi chaque pièce est là", en: "Why each piece is there" },
   mapAria: { fr: "Schéma d'architecture", en: "Architecture diagram" },
+  swipe: { fr: "Faites glisser", en: "Swipe" },
 };
 
 /* ---------- 02 selected work ---------- */
@@ -227,8 +236,8 @@ export type Case = {
 export const work = {
   title: { fr: "Travaux sélectionnés", en: "Selected work" },
   intro: {
-    fr: "Trois systèmes, de la question à la réponse. Chaque étude explique l'architecture, les choix et ce que j'ai mesuré.",
-    en: "Three systems, from question to answer. Each case study covers the architecture, the choices and what I measured.",
+    fr: "Trois systèmes, de la question à la réponse. Chaque étude montre l'architecture, les choix, et comment je les évalue.",
+    en: "Three systems, from question to answer. Each case study shows the architecture, the choices, and how I evaluate them.",
   },
   cases: [
     {
@@ -494,8 +503,8 @@ export const work = {
 export const experience = {
   title: { fr: "Parcours", en: "Experience" },
   intro: {
-    fr: "Du backend à l'IA agentique, dans l'ordre.",
-    en: "From backend to agentic AI, in order.",
+    fr: "Quatre postes, du plus récent au plus ancien. Du backend à l'IA agentique.",
+    en: "Four roles, newest first. From backend to agentic AI.",
   },
   items: [
     {
@@ -671,6 +680,8 @@ export const contact = {
   to: { fr: "Destinataire", en: "To" },
   cvLabel: { fr: "CV", en: "CV" },
   cvValue: { fr: "PDF, en français", en: "PDF, in English" },
+  cvAsk: { fr: "Sur demande, par email", en: "On request, by email" },
+  cvSubject: { fr: "Demande de CV", en: "CV request" },
 };
 
 export const cvHref: Record<Lang, string> = { fr: "/cv-fr.pdf", en: "/cv-en.pdf" };

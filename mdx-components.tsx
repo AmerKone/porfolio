@@ -19,7 +19,11 @@ export const slugify = (s: string) =>
 /** Case-study stops get stable ids so the route and the 1–7 keys can find them. */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    h2: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
+    h2: ({ children }) => (
+      <h2 id={slugify(text(children))} data-reveal="rise">
+        {children}
+      </h2>
+    ),
     ...components,
   };
 }

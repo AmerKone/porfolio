@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
 import { also, contact, cvHref, experience, hero, principles, sections, stack, ui, work, type Lang } from "@/content/site";
 import { href, t } from "@/lib/i18n";
@@ -6,6 +8,7 @@ import HeroNetwork from "@/components/HeroNetwork";
 import WorkIndex from "@/components/WorkIndex";
 import Magnetic from "@/components/Magnetic";
 import { Cancel } from "@/components/Stamps";
+import Reveals from "@/components/Reveals";
 import { ParisClock } from "@/components/useParisTime";
 import { Arrow, Download, LegendCapsule, LegendStamp, LegendTube } from "@/components/icons";
 
@@ -17,7 +20,9 @@ function Head({ id, title, intro, lang }: { id: string; title: { fr: string; en:
       <span className="num" aria-hidden="true">
         {num(id)}
       </span>
-      <h2 id={`${id}-title`}>{t(title, lang)}</h2>
+      <h2 id={`${id}-title`} data-reveal="rise">
+        {t(title, lang)}
+      </h2>
       {intro && <p>{t(intro, lang)}</p>}
     </div>
   );
@@ -26,6 +31,9 @@ function Head({ id, title, intro, lang }: { id: string; title: { fr: string; en:
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
   const other: Lang = lang === "fr" ? "en" : "fr";
+  // Until the CV file exists, the CV actions ask for it by email instead of 404ing.
+  const hasCv = existsSync(join(process.cwd(), "public", cvHref[lang].slice(1)));
+  const cvAskHref = `mailto:${contact.email}?subject=${encodeURIComponent(t(contact.cvSubject, lang))}`;
 
   return (
     <>
@@ -64,6 +72,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 </span>
               ))}
             </h1>
+            <div className="ruled">
             <p className="pos">{t(hero.positioning, lang)}</p>
             <div className="who">
               <b>{t(hero.role, lang)}</b>
@@ -75,14 +84,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </span>
             </div>
             <div className="cta">
-              <Magnetic href={cvHref[lang]} className="btn primary" download>
-                <Download />
-                {t(hero.cv, lang)}
-              </Magnetic>
+              {hasCv ? (
+                <Magnetic href={cvHref[lang]} className="btn primary" download>
+                  <Download />
+                  {t(hero.cv, lang)}
+                </Magnetic>
+              ) : (
+                <Magnetic href={cvAskHref} className="btn primary">
+                  {t(hero.cvAsk, lang)}
+                  <Arrow />
+                </Magnetic>
+              )}
               <Magnetic href="#contact" className="btn">
                 {t(hero.write, lang)}
                 <Arrow />
               </Magnetic>
+            </div>
             </div>
             <div className="foot mono">
               <span>{t(hero.form, lang)}</span>
@@ -105,7 +122,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <ol className="log list-none p-0">
               {experience.items.map((x) => (
                 <li key={x.company}>
-                  <span className="date">{t(x.dates, lang)}</span>
+                  <span className="date" data-reveal="press">
+                    {t(x.dates, lang)}
+                  </span>
                   <div>
                     <h3>{x.company}</h3>
                     <p className="meta">
@@ -183,7 +202,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="wrap pt-24 pb-20 md:pt-36 md:pb-28">
             <Head id="contact" title={contact.title} intro={contact.text} lang={lang} />
             <a className="big" href={`mailto:${contact.email}`}>
-              {contact.email}
+              {contact.email.split("@")[0]}
+              <wbr />@{contact.email.split("@")[1]}
             </a>
             <div className="envelope">
               <dl>
@@ -206,9 +226,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <div>
                   <dt>{t(contact.cvLabel, lang)}</dt>
                   <dd>
-                    <a href={cvHref[lang]} download>
-                      {t(contact.cvValue, lang)}
-                    </a>
+                    {hasCv ? (
+                      <a href={cvHref[lang]} download>
+                        {t(contact.cvValue, lang)}
+                      </a>
+                    ) : (
+                      <a href={cvAskHref}>{t(contact.cvAsk, lang)}</a>
+                    )}
                   </dd>
                 </div>
                 <div>
@@ -222,6 +246,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
       </main>
+      <Reveals />
       <footer className="footer">
         <div className="wrap">
           <span>{t(ui.signed, lang)}</span>

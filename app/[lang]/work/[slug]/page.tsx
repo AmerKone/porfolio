@@ -10,6 +10,7 @@ import Route from "@/components/Route";
 import Architecture from "@/components/Architecture";
 import { Metrics, WhyTable } from "@/components/CaseBlocks";
 import { Arrow } from "@/components/icons";
+import Reveals from "@/components/Reveals";
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -56,10 +57,11 @@ export default async function CaseStudy({ params }: { params: Params }) {
         <CaseHeader route={c.map.route}>
           <div className="letter">
             <h1>{t(c.title, lang)}</h1>
+            <div className="ruled">
             <p className="summary">{t(c.summary, lang)}</p>
             <dl className="facts">
               <div>
-                <dt>{lang === "fr" ? "Dates" : "Dates"}</dt>
+                <dt>Dates</dt>
                 <dd>{t(c.period, lang)}</dd>
               </div>
               <div>
@@ -67,7 +69,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
                 <dd>{t(c.role, lang)}</dd>
               </div>
               <div>
-                <dt>{lang === "fr" ? "Cadre" : "Setting"}</dt>
+                <dt>{lang === "fr" ? "Mission" : "Engagement"}</dt>
                 <dd>
                   {t(c.where, lang)} · {t(c.contract, lang)}
                 </dd>
@@ -77,6 +79,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
                 <dd className="mono">{c.stack.join(" · ")}</dd>
               </div>
             </dl>
+            </div>
             <div className="foot mono">
               <span>
                 {lang === "fr" ? "Petit bleu · N°" : "Petit bleu · No."} {c.n}
@@ -87,6 +90,10 @@ export default async function CaseStudy({ params }: { params: Params }) {
           <div className="plate">
             <div className="head">
               <span>N° {c.n}</span>
+              <span className="swipe">
+                {t(ui.swipe, lang)}
+                <Arrow />
+              </span>
               <span>{t(ui.mapAria, lang)}</span>
             </div>
             <TubeSvg map={c.map} lang={lang} title={`${t(ui.mapAria, lang)}, ${t(c.title, lang)}`} />
@@ -125,6 +132,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
           </nav>
         </div>
       </main>
+      <Reveals />
       <footer className="footer">
         <div className="wrap">
           <span>{t(ui.signed, lang)}</span>

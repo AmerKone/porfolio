@@ -1,32 +1,27 @@
 "use client";
 import { useEffect, type ReactNode } from "react";
-import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
 import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+// Motion's animation features load after first paint instead of blocking it.
+const loadFeatures = () => import("@/lib/motion-features").then((m) => m.default);
 
-/** Motion (lazy, small), Lenis smooth scroll driven by GSAP's ticker so
- *  ScrollTrigger and Lenis share one clock. Both stand down for reduced motion. */
+/** Motion (lazy), and Lenis smooth scroll on its own frame loop. Lenis moves
+ *  the real window scroll, so GSAP's ScrollTrigger (loaded only on case-study
+ *  routes) still hears native scroll events. Both stand down for reduced motion. */
 export default function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.05, easing: (x) => 1 - Math.pow(1 - x, 4), anchors: { offset: -72 } });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    const lenis = new Lenis({ autoRaf: true, duration: 1.05, easing: (x) => 1 - Math.pow(1 - x, 4), anchors: { offset: -72 } });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     return () => {
-      gsap.ticker.remove(tick);
       lenis.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
 
   return (
-    <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LazyMotion>
   );

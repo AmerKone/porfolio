@@ -4,7 +4,12 @@ import { isTodo, t } from "@/lib/i18n";
 
 /** A value that is not known yet renders as a red stamp, never a number. */
 export function Value({ v, lang }: { v: string; lang: Lang }) {
-  if (isTodo(v)) return <span className="todo">{t(ui.todo, lang)}</span>;
+  if (isTodo(v))
+    return (
+      <span className="todo" data-reveal="press">
+        {t(ui.todo, lang)}
+      </span>
+    );
   return <>{v}</>;
 }
 

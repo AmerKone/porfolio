@@ -16,7 +16,7 @@ export async function ogCard({ title, line, number }: { title: string; line: str
   ]);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#cfdae6", padding: 48, fontFamily: "Zilla" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#cfdae6", padding: 48, fontFamily: "Zilla Slab" }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#e6edf4", border: "2px solid #9fb0c4", padding: "48px 56px", position: "relative" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 84, lineHeight: 0.95, color: "#13213a", letterSpacing: -2, maxWidth: 860 }}>{title}</div>
@@ -33,9 +33,9 @@ export async function ogCard({ title, line, number }: { title: string; line: str
                 )}
               </div>
             ))}
-            <div style={{ marginLeft: 36, fontFamily: "Courier", fontSize: 26, color: "#4d5d74" }}>{`AMEURKAOUANE.COM · N° ${number}`}</div>
+            <div style={{ marginLeft: 36, fontFamily: "Courier Prime", fontSize: 26, color: "#4d5d74" }}>{`AMEURKAOUANE.COM · N° ${number}`}</div>
           </div>
-          <div style={{ position: "absolute", right: 48, top: 44, width: 150, height: 150, borderRadius: 150, border: "5px solid #c8361f", color: "#c8361f", display: "flex", alignItems: "center", justifyContent: "center", transform: "rotate(-12deg)", fontFamily: "Courier", fontSize: 26 }}>
+          <div style={{ position: "absolute", right: 48, top: 44, width: 150, height: 150, borderRadius: 150, border: "5px solid #c8361f", color: "#c8361f", display: "flex", alignItems: "center", justifyContent: "center", transform: "rotate(-12deg)", fontFamily: "Courier Prime", fontSize: 26 }}>
             PARIS
           </div>
         </div>
@@ -44,8 +44,8 @@ export async function ogCard({ title, line, number }: { title: string; line: str
     {
       ...ogSize,
       fonts: [
-        { name: "Zilla", data: zilla, weight: 700, style: "normal" },
-        { name: "Courier", data: courier, weight: 700, style: "normal" },
+        { name: "Zilla Slab", data: zilla, weight: 700, style: "normal" },
+        { name: "Courier Prime", data: courier, weight: 700, style: "normal" },
       ],
     },
   );

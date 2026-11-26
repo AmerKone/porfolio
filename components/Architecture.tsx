@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ui, type Case, type Lang } from "@/content/site";
 import { t } from "@/lib/i18n";
 import TubeSvg from "./TubeSvg";
+import { Arrow } from "./icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,6 +32,10 @@ export default function Architecture({ c, lang }: { c: Case; lang: Lang }) {
       <div ref={plate} className="plate">
         <div className="head">
           <span>N° {c.n}</span>
+          <span className="swipe">
+            {t(ui.swipe, lang)}
+            <Arrow />
+          </span>
           <span>{t(ui.mapAria, lang)}</span>
         </div>
         <TubeSvg map={c.map} lang={lang} title={`${t(ui.mapAria, lang)}, ${t(c.title, lang)}`} markers highlight={hl} />

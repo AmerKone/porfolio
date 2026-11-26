@@ -1,14 +1,14 @@
 ## Contexte
 
-À l'EFREI, d'avril à septembre 2025, j'ai construit un système qui transforme une description en langage naturel en modèle 3D. On écrit « une table basse ronde à trois pieds » et on obtient un maillage exportable.
+À l'EFREI, d'avril à septembre 2025, j'ai construit un système qui transforme une description en langage naturel en modèle 3D. On écrit « une table basse ronde à trois pieds » et on obtient un maillage exportable.
 
 ## Problème
 
-Demander directement à un LLM d'écrire un script Blender donne deux types d'échecs : des scripts qui plantent, et des scripts qui tournent mais produisent un maillage invalide (trous, faces retournées, mauvaises cotes). Il fallait une génération contrôlée et une vérification qui ne dépende pas du modèle.
+Demander directement à un LLM d'écrire un script Blender donne deux types d'échecs : des scripts qui plantent, et des scripts qui tournent mais produisent un maillage invalide (trous, faces retournées, mauvaises cotes). Il fallait une génération contrôlée et une vérification qui ne dépende pas du modèle.
 
 ## Architecture
 
-Quatre agents LangGraph se partagent le travail : planifier, générer, valider, corriger. Quand la validation échoue, les erreurs repartent vers le générateur.
+Quatre agents LangGraph se partagent le travail : planifier, générer, valider, corriger. Quand la validation échoue, les erreurs repartent vers le générateur.
 
 <Architecture />
 
@@ -16,11 +16,11 @@ Quatre agents LangGraph se partagent le travail : planifier, générer, valider,
 
 ### Un état partagé typé
 
-Un schéma Pydantic porte tout l'état du graphe : la requête, le plan, les paramètres géométriques, les objets générés et les erreurs de validation. Chaque nœud le lit et le met à jour. Le coût : un schéma à faire évoluer avec le projet. Le gain : les agents se coordonnent sur des données, pas sur du texte libre, et une erreur est un champ qu'on peut relire.
+Un schéma Pydantic porte tout l'état du graphe : la requête, le plan, les paramètres géométriques, les objets générés et les erreurs de validation. Chaque nœud le lit et le met à jour. Le coût : un schéma à faire évoluer avec le projet. Le gain : les agents se coordonnent sur des données, pas sur du texte libre, et une erreur est un champ qu'on peut relire.
 
 ### Des outils plutôt que des scripts libres
 
-Le générateur n'écrit pas de code Blender. Il appelle une bibliothèque de fonctions `bpy` exposées comme outils : création et transformation d'objets, modificateurs, export. Les arguments sont validés par Pydantic avant l'appel. Le modèle peut faire moins de choses, mais ce qu'il fait marche.
+Le générateur n'écrit pas de code Blender. Il appelle une bibliothèque de fonctions `bpy` exposées comme outils : création et transformation d'objets, modificateurs, export. Les arguments sont validés par Pydantic avant l'appel. Le modèle peut faire moins de choses, mais ce qu'il fait marche.
 
 ### Une validation déterministe
 

@@ -1,6 +1,6 @@
 ## Contexte
 
-Coachin est un projet personnel : un coach fitness complet, à qui l'on parle. Le code est public sur [github.com/AmerKone/Coachin](https://github.com/AmerKone/Coachin).
+Coachin est un projet personnel : un coach fitness complet, à qui l'on parle. Le code est public sur [github.com/AmerKone/Coachin](https://github.com/AmerKone/Coachin).
 
 ## Problème
 
@@ -8,7 +8,7 @@ Un coach utile doit connaître votre profil et vos séances, répondre à la voi
 
 ## Architecture
 
-Whisper transcrit la voix. Une API FastAPI passe la demande à un agent LLM qui dispose de 10 outils : il lit et écrit le profil et les séances dans PostgreSQL, et cherche ses conseils dans un corpus indexé dans Pinecone. Avant de sortir, la réponse passe des garde-fous.
+Whisper transcrit la voix. Une API FastAPI passe la demande à un agent LLM qui dispose de 10 outils : il lit et écrit le profil et les séances dans PostgreSQL, et cherche ses conseils dans un corpus indexé dans Pinecone. Avant de sortir, la réponse passe des garde-fous.
 
 <Architecture />
 
@@ -16,11 +16,11 @@ Whisper transcrit la voix. Une API FastAPI passe la demande à un agent LLM qui 
 
 ### La voix d'abord
 
-On ne tape pas entre deux séries. Whisper transcrit avant que l'agent ne lise. Le coût : une étape de plus et sa latence. Le gain : l'usage réel d'un coach.
+On ne tape pas entre deux séries. Whisper transcrit avant que l'agent ne lise. Le coût : une étape de plus et sa latence. Le gain : l'usage réel d'un coach.
 
 ### Un agent avec des outils, pas un prompt géant
 
-Les 10 outils donnent à l'agent un accès précis aux données : profil, historique, séances. Il n'invente pas ce qu'il peut lire.
+Les 10 outils donnent à l'agent un accès précis aux données : profil, historique, séances. Il n'invente pas ce qu'il peut lire.
 
 ### Le RAG pour les conseils
 

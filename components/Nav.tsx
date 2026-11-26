@@ -10,6 +10,22 @@ type Props = { lang: Lang; home: boolean; altHref: string };
 /** Ruled top bar. Section numbers double as keyboard addresses: 1 to 7. */
 export default function Nav({ lang, home, altHref }: Props) {
   const [active, setActive] = useState<string>("accueil");
+  const [tuck, setTuck] = useState(false);
+
+  // Phones: the brand row slides away on scroll-down, the numbered strip stays.
+  useEffect(() => {
+    const small = matchMedia("(max-width: 860px)");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (!small.matches) return setTuck(false);
+      if (Math.abs(y - last) < 24) return;
+      setTuck(y > last && y > 120);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!home) return;
@@ -53,7 +69,7 @@ export default function Nav({ lang, home, altHref }: Props) {
 
   const base = href(lang, "/");
   return (
-    <header className="nav">
+    <header className={tuck ? "nav tuck" : "nav"}>
       <div className="wrap">
         <Link className="brand" href={base}>
           {ui.brand}
