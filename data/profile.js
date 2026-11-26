@@ -11,8 +11,8 @@ window.PORTFOLIO.profile = {
   brand: "ameur.kaouane",                 // text next to the ">" in the top-left corner
   pageTitle: "Ameur Kaouane Portfolio",   // browser tab title
 
-  eyebrow: { en: "AI Engineer · Agentic AI &amp; RAG · Paris",
-             fr: "Ingénieur IA · IA agentique &amp; RAG · Paris" },
+  eyebrow: { en: "AI Engineer · AI Agents &amp; RAG at CACEIS · Paris",
+             fr: "Ingénieur IA · Agents IA &amp; RAG chez CACEIS · Paris" },
 
   lede: {
     en: "I build <strong>multi-agent systems and multimodal RAG pipelines</strong> that hold up in production: LangGraph/ADK orchestration, tools served over MCP, hybrid retrieval with cited sources, guardrails, evaluation datasets, and the FastAPI, Docker and CI/CD around them.",
@@ -56,7 +56,7 @@ window.PORTFOLIO.profile = {
   //   #stack = skills, #contact, or the id of a featured project (e.g. #coachin).
   nav: [
     { label: { en: "Work", fr: "Missions" }, href: "#work" },
-    { label: "Coachin",  href: "#coachin" },
+    { label: { en: "Personal Project", fr: "Projet perso" }, href: "#coachin" },
     { label: { en: "Projects", fr: "Projets" }, href: "#projects" },
     { label: "Stack",    href: "#stack" },
     { label: "Contact",  href: "#contact" }
