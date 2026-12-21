@@ -14,9 +14,9 @@ import { Arrow, Download, LegendCapsule, LegendStamp, LegendTube } from "@/compo
 
 const num = (id: string) => sections.find((s) => s.id === id)!.n;
 
-function Head({ id, title, intro, lang }: { id: string; title: { fr: string; en: string }; intro?: { fr: string; en: string }; lang: Lang }) {
+function Head({ id, title, intro, lang, minor }: { id: string; title: { fr: string; en: string }; intro?: { fr: string; en: string }; lang: Lang; minor?: boolean }) {
   return (
-    <div className="sec-head">
+    <div className={minor ? "sec-head minor" : "sec-head"}>
       <span className="num" aria-hidden="true">
         {num(id)}
       </span>
@@ -45,6 +45,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div className="head mono">
               <b>{t(hero.mapTitle, lang).toUpperCase()}</b>
               <span>{t(hero.mapCaption, lang)}</span>
+              <span className="keys">{t(ui.keysHint, lang)}</span>
             </div>
             <HeroNetwork lang={lang} />
             <div className="legend mono">
@@ -77,7 +78,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div className="who">
               <b>{t(hero.role, lang)}</b>
               <span className="mono block">{t(hero.company, lang)}</span>
-              <span className="mono block">{t(hero.since, lang)}</span>
               <span className="status mono">
                 <i aria-hidden="true" />
                 {t(hero.status, lang)}
@@ -85,24 +85,44 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
             <div className="cta">
               {hasCv ? (
-                <Magnetic href={cvHref[lang]} className="btn primary" download>
-                  <Download />
-                  {t(hero.cv, lang)}
-                </Magnetic>
+                <>
+                  <Magnetic href={cvHref[lang]} className="btn primary" download>
+                    <Download />
+                    {t(hero.cv, lang)}
+                  </Magnetic>
+                  <Magnetic href="#contact" className="btn">
+                    {t(hero.write, lang)}
+                    <Arrow />
+                  </Magnetic>
+                </>
               ) : (
-                <Magnetic href={cvAskHref} className="btn primary">
-                  {t(hero.cvAsk, lang)}
-                  <Arrow />
-                </Magnetic>
+                <>
+                  <Magnetic href="#contact" className="btn primary">
+                    {t(hero.write, lang)}
+                    <Arrow />
+                  </Magnetic>
+                  <Magnetic href={cvAskHref} className="btn">
+                    {t(contact.cvAsk, lang)}
+                  </Magnetic>
+                </>
               )}
-              <Magnetic href="#contact" className="btn">
-                {t(hero.write, lang)}
-                <Arrow />
-              </Magnetic>
             </div>
+            {/* the card's last ruled lines route straight to the three case studies */}
+            <ol className="dispatches" aria-label={t(work.title, lang)}>
+              {work.cases.map((c) => (
+                <li key={c.slug}>
+                  <Link href={href(lang, `/work/${c.slug}`)}>
+                    <span className="mono">N° {c.n}</span>
+                    <span className="t">{t(c.title, lang)}</span>
+                    <Arrow />
+                  </Link>
+                </li>
+              ))}
+            </ol>
             </div>
             <div className="foot mono">
               <span>{t(hero.form, lang)}</span>
+              <span>{t(hero.since, lang)}</span>
             </div>
           </div>
         </section>
@@ -124,6 +144,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <li key={x.company}>
                   <span className="date" data-reveal="press">
                     {t(x.dates, lang)}
+                    <b>{t(x.where, lang).split(",")[0].toUpperCase()}</b>
                   </span>
                   <div>
                     <h3>{x.company}</h3>
@@ -158,7 +179,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <h3>{t(p.title, lang)}</h3>
                   <div>
                     <p>{t(p.text, lang)}</p>
-                    <span className="slip">{t(p.example, lang)}</span>
+                    <div className="slip">
+                      <span className="ref mono">
+                        {lang === "fr" ? "Exemple" : "Example"}
+                        {p.ref && (
+                          <Link href={href(lang, `/work/${p.ref}`)}>
+                            N° {work.cases.find((c) => c.slug === p.ref)!.n}
+                            <Arrow />
+                          </Link>
+                        )}
+                      </span>
+                      <p>{t(p.example, lang)}</p>
+                    </div>
                   </div>
                 </li>
               ))}
@@ -169,12 +201,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         {/* 05 — stack, as plain text */}
         <section id="stack" className="sec" aria-labelledby="stack-title">
           <div className="wrap py-20 md:py-24">
-            <Head id="stack" title={stack.title} lang={lang} />
+            <Head id="stack" title={stack.title} lang={lang} minor />
             <dl className="tariff">
               {stack.groups.map((g) => (
                 <div key={g.name.en}>
                   <dt>{t(g.name, lang)}</dt>
-                  <dd>{t(g.items, lang)}</dd>
+                  <dd>
+                    <ul>
+                      {t(g.items, lang)
+                        .split(/, (?![^()]*\))/)
+                        .map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                    </ul>
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -184,7 +224,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         {/* 06 — also built */}
         <section id="aussi" className="sec" aria-labelledby="aussi-title">
           <div className="wrap py-20 md:py-24">
-            <Head id="aussi" title={also.title} lang={lang} />
+            <Head id="aussi" title={also.title} lang={lang} minor />
             <div className="also">
               {also.items.map((a) => (
                 <article key={a.name}>
@@ -207,12 +247,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </a>
             <div className="envelope">
               <dl>
-                <div>
-                  <dt>{t(contact.to, lang)}</dt>
-                  <dd>
-                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                  </dd>
-                </div>
                 {contact.links.map((l) => (
                   <div key={l.href}>
                     <dt>{t(l.label, lang)}</dt>

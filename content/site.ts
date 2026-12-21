@@ -129,11 +129,9 @@ export const hero = {
   role: { fr: "AI Engineer · AI Agents & RAG", en: "AI Engineer · AI Agents & RAG" },
   company: { fr: "chez CACEIS, Paris", en: "at CACEIS, Paris" },
   status: { fr: "En poste · ouvert à l'échange", en: "At CACEIS · open to talk" },
-  form: { fr: "Petit bleu · N° 001 · Paris", en: "Petit bleu · No. 001 · Paris" },
+  form: { fr: "Petit bleu · Paris", en: "Petit bleu · Paris" },
   since: { fr: "3+ ans en production", en: "3+ years in production" },
   cv: { fr: "Télécharger le CV", en: "Download my CV" },
-  /** shown instead while public/cv-<lang>.pdf is missing */
-  cvAsk: { fr: "Demander le CV", en: "Ask for my CV" },
   write: { fr: "M'écrire", en: "Write to me" },
   mapTitle: { fr: "Réseau", en: "Network" },
   mapCaption: {
@@ -203,7 +201,7 @@ export const ui = {
   langLabel: { fr: "Langue", en: "Language" },
   keysHint: { fr: "Touches 1 à 7 : aller à une section", en: "Keys 1 to 7: jump to a section" },
   parisTime: { fr: "Heure à Paris", en: "Paris time" },
-  updated: { fr: "Mis à jour le 26 novembre 2026", en: "Updated 26 November 2026" },
+  updated: { fr: "Mis à jour le 21 décembre 2026", en: "Updated 21 December 2026" },
   signed: { fr: "Ameur Kaouane, AI Engineer, Paris", en: "Ameur Kaouane, AI Engineer, Paris" },
   todo: { fr: "À compléter", en: "To fill in" },
   readCase: { fr: "Lire l'étude", en: "Read the case study" },
@@ -503,16 +501,27 @@ export const work = {
 export const experience = {
   title: { fr: "Parcours", en: "Experience" },
   intro: {
-    fr: "Quatre postes, du plus récent au plus ancien. Du backend à l'IA agentique.",
-    en: "Four roles, newest first. From backend to agentic AI.",
+    fr: "Cinq postes, du plus récent au plus ancien. Du backend à l'IA agentique.",
+    en: "Five roles, newest first. From backend to agentic AI.",
   },
   items: [
     {
+      dates: { fr: "nov. 2026 – aujourd'hui", en: "Nov 2026 – present" },
+      company: "CACEIS",
+      where: { fr: "Paris", en: "Paris" },
+      role: { fr: "AI Engineer · AI Agents & RAG", en: "AI Engineer · AI Agents & RAG" },
+      type: { fr: "", en: "" },
+      text: {
+        fr: "Conception d'agents IA et de systèmes RAG.",
+        en: "Building AI agents and RAG systems.",
+      },
+    },
+    {
       dates: { fr: "nov. 2025 – oct. 2026", en: "Nov 2025 – Oct 2026" },
-      company: "Key2China",
+      company: "Freelance",
       where: { fr: "Amsterdam, à distance", en: "Amsterdam, remote" },
       role: { fr: "AI Engineer : IA agentique, RAG & LLM", en: "AI Engineer: Agentic AI, RAG & LLMs" },
-      type: { fr: "Freelance", en: "Freelance" },
+      type: { fr: "Client : Key2China", en: "Client: Key2China" },
       text: {
         fr: "Système multi-agents LangGraph : un agent RAG multimodal et un agent SQL produisent des réponses sourcées. LLM auto-hébergé, déployé on-premise.",
         en: "LangGraph multi-agent system: a multimodal RAG agent and a SQL agent produce sourced answers. Self-hosted LLM, deployed on-premise.",
@@ -562,6 +571,7 @@ export const principles = {
   title: { fr: "Méthode", en: "How I work" },
   items: [
     {
+      ref: "key2china",
       title: { fr: "Évaluer avant d'optimiser", en: "Evaluate before you optimise" },
       text: {
         fr: "Je construis le jeu d'évaluation avant de toucher au prompt. Sans mesure, un changement de prompt est une opinion.",
@@ -584,6 +594,7 @@ export const principles = {
       },
     },
     {
+      ref: "key2china",
       title: { fr: "Pas de source, pas de réponse", en: "No source, no answer" },
       text: {
         fr: "Une réponse cite la page, le tableau ou la figure d'où elle vient. Les règles de citation vivent dans le prompt système et dans le schéma de sortie.",
@@ -595,6 +606,7 @@ export const principles = {
       },
     },
     {
+      ref: "text-to-3d",
       title: { fr: "Le modèle choisit, il n'écrit pas", en: "The model picks; it doesn't write" },
       text: {
         fr: "Quand un agent touche à des données ou à un logiciel, il appelle des fonctions bornées. Moins de liberté, beaucoup moins de surprises.",
@@ -680,7 +692,8 @@ export const contact = {
   to: { fr: "Destinataire", en: "To" },
   cvLabel: { fr: "CV", en: "CV" },
   cvValue: { fr: "PDF, en français", en: "PDF, in English" },
-  cvAsk: { fr: "Sur demande, par email", en: "On request, by email" },
+  /** one label for the CV everywhere while public/cv-<lang>.pdf is missing */
+  cvAsk: { fr: "CV sur demande", en: "CV on request" },
   cvSubject: { fr: "Demande de CV", en: "CV request" },
 };
 
