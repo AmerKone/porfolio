@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T18:00:00Z",
+  "generatedAt": "2026-11-26T23:00:00Z",
   "title": "Design System: Ameur Kaouane, Portfolio",
   "extensions": {
     "colorMeta": {
@@ -108,16 +108,31 @@
           "#f0a99c",
           "#fae0da"
         ]
+      },
+      "vermilion-ink": {
+        "role": "tertiary",
+        "displayName": "Vermilion Ink",
+        "canonical": "#a82a16",
+        "tonalRamp": [
+          "#280a05",
+          "#4a1208",
+          "#6e1a0d",
+          "#a82a16",
+          "#c8361f",
+          "#e0705e",
+          "#f0a99c",
+          "#fae0da"
+        ]
       }
     },
     "typographyMeta": {
       "stamp": {
         "displayName": "Stamp",
-        "purpose": "--t-stamp 12px. Courier 700 uppercase: the cancel, TODO stamp, letter-card foot, preview head."
+        "purpose": "--t-stamp 12px. Courier 700 uppercase: the cancel, TODO stamp, date-stamp city, slip reference lines, letter-card foot, preview head."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "--t-label 13px. Courier with tabular figures: metadata, dates, map sublabels, legend, table and plate heads, footer, hop-stamp text."
+        "purpose": "--t-label 14px. Courier with tabular figures: metadata, dates, map sublabels, legend, receipt lines, slips, table and plate heads, footer, hop-stamp text."
       },
       "small": {
         "displayName": "Small",
@@ -141,7 +156,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "--t-title clamp(28px, 3.1vw, 46px) Zilla: work index rows, principles, numbered prose h2, next/previous."
+        "purpose": "--t-title clamp(28px, 3.1vw, 46px) Zilla: work index rows, principles, numbered prose h2, next/previous, and the heads of minor registers (05, 06)."
       },
       "case": {
         "displayName": "Case",
@@ -174,8 +189,8 @@
       },
       {
         "name": "capsule-run",
-        "value": "travel 1100ms (1-(1-x)^3.4), dwell 720ms, rest 2000ms",
-        "purpose": "The hero capsule loop, the site's only perpetual motion; pauses off screen, in hidden tabs and while a bureau card is open."
+        "value": "travel 1050ms per tube (1-(1-x)^3.4), dwell 650ms, branch stagger 260ms, rest 2600ms",
+        "purpose": "The hero fan-out run, the site's only perpetual motion: one capsule to the orchestrator, one per parallel branch, all landing at the answer; pauses off screen, in hidden tabs and while a bureau card is open."
       },
       {
         "name": "stamp-press",
@@ -189,8 +204,8 @@
       },
       {
         "name": "page-in",
-        "value": "550ms ease-out, translateY(18px) -> 0",
-        "purpose": "Route transition: a card slid onto the desk."
+        "value": "550ms ease-out, translateY(18px) -> 0, fill backwards",
+        "purpose": "Route transition: a card slid onto the desk; backwards fill leaves no transform to re-anchor fixed children."
       },
       {
         "name": "case-pin",
@@ -226,6 +241,31 @@
         "name": "explain-reveal",
         "value": "380ms ease-out, clip inset(0 0 100% 0) -> 0, y 18px -> 0",
         "purpose": "Bureau explanation card sliding out of the map."
+      },
+      {
+        "name": "arrival-ring",
+        "value": "1.1s ease-out, scale 1 -> 2.3, opacity 1 -> 0",
+        "purpose": "The answer bureau rings once per capsule landing."
+      },
+      {
+        "name": "receipt-print",
+        "value": "420ms ease-out, clip inset(0 100% 0 0) -> 0, translateY 6px -> 0",
+        "purpose": "Each new trace-receipt line prints in from the left; seeded lines do not animate."
+      },
+      {
+        "name": "scroll-cues",
+        "value": "gated by html.motion; mask rise, press from scale 1.35, row rise 22px with stagger min(i,3) x 90ms",
+        "purpose": "Headings, stamps and work rows enter on scroll; content stays visible without the gate."
+      },
+      {
+        "name": "index-rule",
+        "value": "scaleX 0 -> 1, .5s in, .22s out",
+        "purpose": "A 2px ink rule draws along a hovered work row."
+      },
+      {
+        "name": "preview-swap",
+        "value": "300ms from opacity .4; tubes draw 650ms (50ms stagger); bureaux pop 350ms",
+        "purpose": "The hover preview redraws its network for each project."
       }
     ],
     "breakpoints": [
@@ -252,16 +292,16 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Filled ink postal control for the main action: downloads the CV, or becomes a mailto \"Demander le CV\" with an arrow while the PDF is missing.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2v9M4 7l4 4 4-4M2.5 14h11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg>Télécharger le CV</a>",
+      "description": "Filled ink postal control. Downloads the CV when the PDF exists; while it is missing, \"M'écrire\" takes the primary and the CV becomes a secondary mailto \"CV sur demande\".",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">M'écrire<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg></a>",
       "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600; font-size: var(--t-ui); line-height: 1; padding: 15px 20px; min-height: 50px; border: 2px solid var(--color-ink); text-decoration: none; transition: background-color .25s cubic-bezier(0.16, 1, 0.3, 1), color .25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary { background: var(--color-ink); color: var(--color-form); } .ds-btn-primary:hover { background: #1f3256; } .ds-btn:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Form-filled ink-bordered control for the second action (write).",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Écrire<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg></a>",
+      "description": "Form-filled ink-bordered control for the second action; while the CV PDF is missing, the \"CV sur demande\" mailto.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">CV sur demande<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg></a>",
       "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600; font-size: var(--t-ui); line-height: 1; padding: 15px 20px; min-height: 50px; border: 2px solid var(--color-ink); background: var(--color-form); color: var(--color-ink); text-decoration: none; transition: background-color .25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: var(--color-card); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }"
     },
     {
@@ -270,29 +310,29 @@
       "refersTo": "lang-current",
       "description": "Sticky ruled bar: slab brand, numbered sections with a vermilion current number, mono language switch.",
       "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">A. Kaouane</a><ol><li><a href=\"#\" aria-current=\"true\"><b>01</b>Accueil</a></li><li><a href=\"#\"><b>02</b>Travaux</a></li><li><a href=\"#\"><b>03</b>Parcours</a></li></ol><div class=\"ds-lang\"><span class=\"cur\">FR</span><a href=\"#\">EN</a></div></header>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 24px; background: var(--color-card); border-bottom: 1px solid var(--color-rule); color: var(--color-ink); } .ds-brand { font-family: var(--font-display); font-weight: 700; font-size: var(--t-lead); text-decoration: none; color: inherit; margin-right: auto; } .ds-nav ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; } .ds-nav ol a { display: flex; gap: 7px; align-items: baseline; padding: 6px 10px; text-decoration: none; font-size: var(--t-small); color: var(--color-muted); transition: color .2s; } .ds-nav ol a b { font-family: var(--font-mono); font-weight: 400; font-size: var(--t-label); } .ds-nav ol a:hover, .ds-nav ol a[aria-current=\"true\"] { color: var(--color-ink); } .ds-nav ol a[aria-current=\"true\"] b { color: var(--color-stamp); font-weight: 700; } .ds-nav ol a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; } .ds-lang { display: flex; border: 1px solid var(--color-rule); font-family: var(--font-mono); font-size: var(--t-label); } .ds-lang a, .ds-lang span { padding: 5px 10px; text-decoration: none; color: var(--color-muted); } .ds-lang a:hover { color: var(--color-ink); background: var(--color-form); } .ds-lang .cur { background: var(--color-ink); color: var(--color-form); } @media (pointer: coarse) { .ds-nav ol a { padding-block: 12px; } .ds-lang a, .ds-lang span { padding: 12px 14px; } }"
+      "css": ".ds-nav { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 24px; background: var(--color-card); border-bottom: 1px solid var(--color-rule); color: var(--color-ink); } .ds-brand { font-family: var(--font-display); font-weight: 700; font-size: var(--t-lead); text-decoration: none; color: inherit; margin-right: auto; } .ds-nav ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; } .ds-nav ol a { display: flex; gap: 7px; align-items: baseline; padding: 6px 10px; text-decoration: none; font-size: var(--t-small); color: var(--color-muted); transition: color .2s; } .ds-nav ol a b { font-family: var(--font-mono); font-weight: 400; font-size: var(--t-label); } .ds-nav ol a:hover, .ds-nav ol a[aria-current=\"true\"] { color: var(--color-ink); } .ds-nav ol a[aria-current=\"true\"] b { color: var(--color-stamp-ink); font-weight: 700; } .ds-nav ol a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; } .ds-lang { display: flex; border: 1px solid var(--color-rule); font-family: var(--font-mono); font-size: var(--t-label); } .ds-lang a, .ds-lang span { padding: 5px 10px; text-decoration: none; color: var(--color-muted); } .ds-lang a:hover { color: var(--color-ink); background: var(--color-form); } .ds-lang .cur { background: var(--color-ink); color: var(--color-form); } @media (pointer: coarse) { .ds-nav ol a { padding-block: 12px; } .ds-lang a, .ds-lang span { padding: 12px 14px; } }"
     },
     {
       "name": "Letter Card",
       "kind": "card",
       "refersTo": "letter-card",
       "description": "The petit-bleu message form: plain header field for the name, then a 34px ruled block whose first printed line is the divider, dashed tear-off foot; side padding in --pad (32px, 22px at ≤640).",
-      "html": "<div class=\"ds-letter\"><h1>Ameur<br>Kaouane</h1><div class=\"ds-ruled\"><p class=\"ds-pos\">Je construis des agents IA qui citent leurs sources.</p></div><div class=\"ds-foot\"><span>Pneumatique · Formulaire n° 1</span></div></div>",
-      "css": ".ds-letter { --ln: 34px; --pad: 32px; position: relative; max-width: 460px; background-color: var(--color-form); border: 1px solid var(--color-rule); padding: 34px var(--pad) 0; color: var(--color-ink); } .ds-letter h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-display); line-height: .92; letter-spacing: -.02em; } .ds-ruled { margin: 26px calc(var(--pad) * -1) 0; padding: var(--ln) var(--pad) 0; background-image: repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px), color-mix(in srgb, var(--color-rule) 60%, transparent) calc(var(--ln) - 1px) var(--ln)); background-position: 0 -7px; } .ds-pos { margin: 0; font-family: var(--font-sans); font-size: var(--t-lead); line-height: var(--ln); max-width: 24ch; } .ds-foot { margin: 30px calc(var(--pad) * -1) 0; padding: 12px var(--pad); border-top: 1.5px dashed var(--color-rule); font-family: var(--font-mono); font-size: var(--t-stamp); color: var(--color-muted); letter-spacing: .06em; text-transform: uppercase; } @media (max-width: 640px) { .ds-letter { --pad: 22px; padding-top: 28px; } }"
+      "html": "<div class=\"ds-letter\"><h1>Ameur<br>Kaouane</h1><div class=\"ds-ruled\"><p class=\"ds-pos\">Je construis des agents IA qui citent leurs sources.</p><ol class=\"ds-dispatches\"><li><a href=\"#\"><span class=\"n\">N° 001</span><span class=\"t\">Key2China</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/></svg></a></li></ol></div><div class=\"ds-foot\"><span>Petit bleu · Paris</span><span>3+ ans en production</span></div></div>",
+      "css": ".ds-letter { --ln: 34px; --pad: 32px; position: relative; max-width: 460px; background-color: var(--color-form); border: 1px solid var(--color-rule); padding: 34px var(--pad) 0; color: var(--color-ink); } .ds-letter h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-display); line-height: .92; letter-spacing: -.02em; } .ds-ruled { margin: 26px calc(var(--pad) * -1) 0; padding: var(--ln) var(--pad) 0; background-image: repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px), color-mix(in srgb, var(--color-rule) 60%, transparent) calc(var(--ln) - 1px) var(--ln)); background-position: 0 -7px; } .ds-pos { margin: 0; font-family: var(--font-sans); font-size: var(--t-lead); line-height: var(--ln); max-width: 24ch; } .ds-dispatches { list-style: none; margin: var(--ln) 0 0; padding: 0; } .ds-dispatches a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 16px; align-items: baseline; gap: 8px; height: var(--ln); line-height: var(--ln); text-decoration: none; color: var(--color-ink); } .ds-dispatches .n { font-family: var(--font-mono); font-size: var(--t-label); color: var(--color-muted); } .ds-dispatches .t { font-family: var(--font-display); font-weight: 700; font-size: var(--t-ui); transition: color .2s; } .ds-dispatches svg { align-self: center; transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-dispatches a:hover .t, .ds-dispatches a:focus-visible .t { color: var(--color-stamp-ink); } .ds-dispatches a:hover svg { transform: translateX(4px); } .ds-foot { display: flex; justify-content: space-between; gap: 16px; margin: 30px calc(var(--pad) * -1) 0; padding: 12px var(--pad); border-top: 1.5px dashed var(--color-rule); font-family: var(--font-mono); font-size: var(--t-stamp); color: var(--color-muted); letter-spacing: .06em; text-transform: uppercase; } @media (max-width: 640px) { .ds-letter { --pad: 22px; padding-top: 28px; } }"
     },
     {
       "name": "Tube Map",
       "kind": "custom",
-      "description": "The diagram grammar: double-ruled tubes, round bureaux (big ones ringed), capsule, a vermilion hop stamp and a numbered call-out marker.",
+      "description": "The diagram grammar: double-ruled tubes, round bureaux (big ones ringed), capsule, an inked Vermilion Ink hop stamp, a numbered call-out marker, and the arrival ring.",
       "html": "<svg class=\"ds-tube\" viewBox=\"0 0 520 200\" role=\"img\" aria-label=\"Tube map\"><path class=\"t-out\" d=\"M60 110 L260 110\"/><path class=\"t-in\" d=\"M60 110 L260 110\"/><path class=\"t-out\" d=\"M260 110 C360 110 360 150 460 150\"/><path class=\"t-in\" d=\"M260 110 C360 110 360 150 460 150\"/><g class=\"node\" tabindex=\"0\"><circle class=\"bureau\" cx=\"60\" cy=\"110\" r=\"22\"/><text class=\"lbl\" x=\"60\" y=\"72\" text-anchor=\"middle\">User</text></g><g class=\"node on\" tabindex=\"0\"><circle class=\"bureau\" cx=\"260\" cy=\"110\" r=\"30\"/><circle class=\"bureau-ring\" cx=\"260\" cy=\"110\" r=\"23\"/><text class=\"lbl\" x=\"260\" y=\"64\" text-anchor=\"middle\">Orchestrator</text><text class=\"sub\" x=\"260\" y=\"166\" text-anchor=\"middle\">LangGraph</text><g class=\"marker\"><circle cx=\"283\" cy=\"87\" r=\"13\"/><text x=\"283\" y=\"91.5\" text-anchor=\"middle\">1</text></g></g><g class=\"node\" tabindex=\"0\"><circle class=\"bureau\" cx=\"460\" cy=\"150\" r=\"22\"/><text class=\"lbl\" x=\"460\" y=\"112\" text-anchor=\"middle\">RAG</text></g><g transform=\"translate(160 110)\"><rect class=\"capsule\" x=\"-19\" y=\"-11\" width=\"38\" height=\"22\" rx=\"10\"/><rect class=\"capsule-band\" x=\"5\" y=\"-11\" width=\"3\" height=\"22\"/></g><g class=\"hopstamp\" transform=\"translate(90 40) rotate(-5)\"><rect x=\"-70\" y=\"-15\" width=\"140\" height=\"30\" rx=\"3\"/><text text-anchor=\"middle\" y=\"5\">14:02:11 DÉPÔT</text></g></svg>",
-      "css": ".ds-tube { width: 100%; max-width: 520px; height: auto; background: var(--color-card); --tube-in: var(--color-card); } .ds-tube .t-out { fill: none; stroke: var(--color-ink); stroke-width: 13; stroke-linecap: round; } .ds-tube .t-in { fill: none; stroke: var(--tube-in); stroke-width: 7; stroke-linecap: round; } .ds-tube .bureau { fill: var(--color-form); stroke: var(--color-ink); stroke-width: 2.5; transition: fill .3s, stroke .3s; } .ds-tube .bureau-ring { fill: none; stroke: var(--color-ink); stroke-width: 1.2; } .ds-tube .lbl { font-family: var(--font-display); font-weight: 700; font-size: var(--t-lead); fill: var(--color-ink); } .ds-tube .sub { font-family: var(--font-mono); font-size: var(--t-label); fill: var(--color-muted); } .ds-tube .node { cursor: pointer; outline: none; } .ds-tube .node:hover .bureau, .ds-tube .node:focus-visible .bureau { fill: var(--color-card); } .ds-tube .node:focus-visible .bureau { stroke-width: 4; } .ds-tube .node.on .bureau { fill: var(--color-ink); } .ds-tube .node.on .bureau-ring { stroke: var(--color-stamp); stroke-width: 2.5; } .ds-tube .node.on .lbl { fill: var(--color-stamp); } .ds-tube .capsule { fill: var(--color-ink); } .ds-tube .capsule-band { fill: var(--color-form); } .ds-tube .hopstamp rect { fill: color-mix(in srgb, var(--color-form) 70%, transparent); stroke: var(--color-stamp); stroke-width: 2; } .ds-tube .hopstamp text { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-label); fill: var(--color-stamp); letter-spacing: .04em; } .ds-tube .marker circle { fill: var(--color-ink); } .ds-tube .marker text { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-label); fill: var(--color-form); }"
+      "css": ".ds-tube { width: 100%; max-width: 520px; height: auto; background: var(--color-card); --tube-in: var(--color-card); } .ds-tube .t-out { fill: none; stroke: var(--color-ink); stroke-width: 13; stroke-linecap: round; } .ds-tube .t-in { fill: none; stroke: var(--tube-in); stroke-width: 7; stroke-linecap: round; } .ds-tube .bureau { fill: var(--color-form); stroke: var(--color-ink); stroke-width: 2.5; transition: fill .3s, stroke .3s; } .ds-tube .bureau-ring { fill: none; stroke: var(--color-ink); stroke-width: 1.2; } .ds-tube .lbl { font-family: var(--font-display); font-weight: 700; font-size: var(--t-lead); fill: var(--color-ink); } .ds-tube .sub { font-family: var(--font-mono); font-size: var(--t-label); fill: var(--color-muted); } .ds-tube .node { cursor: pointer; outline: none; } .ds-tube .node:hover .bureau, .ds-tube .node:focus-visible .bureau { fill: var(--color-card); } .ds-tube .node:focus-visible .bureau { stroke-width: 4; } .ds-tube .node.on .bureau { fill: var(--color-ink); } .ds-tube .node.on .bureau-ring { stroke: var(--color-stamp); stroke-width: 2.5; } .ds-tube .node.on .lbl { fill: var(--color-stamp-ink); } .ds-tube .capsule { fill: var(--color-ink); } .ds-tube .capsule-band { fill: var(--color-form); } .ds-tube .hopstamp rect { fill: color-mix(in srgb, var(--color-form) 70%, transparent); stroke: var(--color-stamp); stroke-width: 2; } .ds-tube .hopstamp text { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-label); fill: var(--color-stamp-ink); letter-spacing: .04em; } .ds-tube .marker circle { fill: var(--color-ink); } .ds-tube .marker text { font-family: var(--font-mono); font-weight: 700; font-size: var(--t-label); fill: var(--color-form); }"
     },
     {
       "name": "Cancel Stamp",
       "kind": "custom",
-      "description": "Round double-ringed vermilion cancel with PARIS, the live time and the date, rotated -12deg.",
+      "description": "Round double-ringed cancel in Vermilion Ink with currentColor rings, PARIS / live time / date, rotated -12deg, printed through the shared #ink filter.",
       "html": "<div class=\"ds-cancel\" aria-hidden=\"true\"><span>PARIS</span><span class=\"t\">14:02</span><span>26.11.26</span></div>",
-      "css": ".ds-cancel { position: relative; width: 104px; height: 104px; border: 2.5px solid var(--color-stamp); border-radius: 50%; color: var(--color-stamp); display: grid; place-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-mono); font-weight: 700; font-size: var(--t-stamp); line-height: 1.35; letter-spacing: .04em; } .ds-cancel::before { content: \"\"; position: absolute; inset: 5px; border: 1px solid var(--color-stamp); border-radius: 50%; } .ds-cancel .t { font-size: var(--t-ui); } @media (max-width: 640px) { .ds-cancel { width: 76px; height: 76px; } .ds-cancel .t { font-size: var(--t-label); } }"
+      "css": ".ds-cancel { filter: url(#ink); position: relative; width: 104px; height: 104px; border: 2.5px solid currentColor; border-radius: 50%; color: var(--color-stamp-ink); display: grid; place-content: center; text-align: center; transform: rotate(-12deg); font-family: var(--font-mono); font-weight: 700; font-size: var(--t-stamp); line-height: 1.35; letter-spacing: .04em; } .ds-cancel::before { content: \"\"; position: absolute; inset: 5px; border: 1px solid currentColor; border-radius: 50%; } .ds-cancel .t { font-size: var(--t-ui); } @media (max-width: 640px) { .ds-cancel { width: 76px; height: 76px; } .ds-cancel .t { font-size: var(--t-label); } }"
     },
     {
       "name": "TODO Stamp",
@@ -300,23 +340,37 @@
       "refersTo": "todo-stamp",
       "description": "A missing fact rendered as a visible vermilion stamp instead of an invented number.",
       "html": "<p class=\"ds-todo-row\">Précision mesurée : <span class=\"ds-todo\">À compléter</span></p>",
-      "css": ".ds-todo-row { font-family: var(--font-sans); font-size: var(--t-ui); color: var(--color-ink); } .ds-todo { display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: var(--t-stamp); letter-spacing: .08em; text-transform: uppercase; color: var(--color-stamp); border: 2px solid var(--color-stamp); padding: 3px 7px; transform: rotate(-3deg); white-space: nowrap; }"
+      "css": ".ds-todo-row { font-family: var(--font-sans); font-size: var(--t-ui); color: var(--color-ink); } .ds-todo { display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: var(--t-stamp); letter-spacing: .08em; text-transform: uppercase; color: var(--color-stamp-ink); border: 2px solid currentColor; filter: url(#ink); padding: 3px 7px; transform: rotate(-3deg); white-space: nowrap; }"
     },
     {
       "name": "Work Index Row",
       "kind": "card",
-      "description": "A ruled register row hung off the 120px number column; hover washes it with form and nudges the title.",
+      "description": "A ruled register row hung off the 120px number column; hover washes it with form, turns the N° Vermilion Ink, nudges the title and draws an ink rule along its foot.",
       "html": "<div class=\"ds-index\"><a class=\"ds-row\" href=\"#\"><span class=\"n\">N° 01</span><h3>Key2China</h3><span class=\"short\">Agent RAG multilingue, sources citées.</span><span class=\"yr\">2025</span></a></div>",
-      "css": ".ds-index { border-top: 2px solid var(--color-ink); color: var(--color-ink); } .ds-row { display: grid; grid-template-columns: 120px minmax(0, 1.25fr) minmax(0, 1fr) 110px; gap: 24px; align-items: baseline; padding: 30px 0 28px; border-bottom: 1px solid var(--color-rule); text-decoration: none; color: inherit; transition: background-color .3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover, .ds-row:focus-visible { background: color-mix(in srgb, var(--color-form) 55%, transparent); } .ds-row:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; } .ds-row .n { font-family: var(--font-mono); font-size: var(--t-small); color: var(--color-muted); } .ds-row .yr { font-family: var(--font-mono); font-size: var(--t-label); text-align: right; } .ds-row h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-title); line-height: 1; letter-spacing: -.015em; transition: transform .45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover h3 { transform: translateX(10px); } .ds-row .short { font-family: var(--font-sans); font-size: var(--t-ui); color: var(--color-muted); }"
+      "css": ".ds-index { border-top: 2px solid var(--color-ink); color: var(--color-ink); } .ds-row { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1.25fr) minmax(0, 1fr) 110px; gap: 24px; align-items: baseline; padding: 30px 0 28px; border-bottom: 1px solid var(--color-rule); text-decoration: none; color: inherit; transition: background-color .3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover, .ds-row:focus-visible { background: color-mix(in srgb, var(--color-form) 55%, transparent); } .ds-row:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; } .ds-row .n { font-family: var(--font-mono); font-size: var(--t-small); color: var(--color-muted); } .ds-row .yr { font-family: var(--font-mono); font-size: var(--t-label); text-align: right; } .ds-row h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-title); line-height: 1; letter-spacing: -.015em; transition: transform .45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover h3 { transform: translateX(10px); } .ds-row .short { font-family: var(--font-sans); font-size: var(--t-ui); color: var(--color-muted); } .ds-row::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-ink); transform: scaleX(0); transform-origin: left; transition: transform .22s cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover::after, .ds-row:focus-visible::after { transform: scaleX(1); transition-duration: .5s; } .ds-row .n { transition: color .2s; } .ds-row:hover .n, .ds-row:focus-visible .n { color: var(--color-stamp-ink); }"
+    },
+    {
+      "name": "Trace Receipt",
+      "kind": "custom",
+      "description": "Torn-edge slip under the hero map: one printed mono line per hop (time in Vermilion Ink, hop, explanation); seeded on load with the previous run in muted ink.",
+      "html": "<div class=\"ds-receipt\"><ol><li class=\"seeded\"><b>14:01:58</b><span class=\"hop\">Dépôt</span><span class=\"txt\">La question entre dans le réseau.</span></li><li class=\"seeded\"><b>14:01:59</b><span class=\"hop\">Tri</span><span class=\"txt\">L'orchestrateur choisit les bureaux.</span></li><li><b>14:02:11</b><span class=\"hop\">RAG</span><span class=\"txt\">Recherche dans les documents, sources gardées.</span></li></ol></div>",
+      "css": ".ds-receipt { position: relative; max-width: 560px; margin-top: 7px; background: var(--color-form); border: 1px solid var(--color-rule); border-top: 0; padding: 14px 18px 10px; font-family: var(--font-mono); } .ds-receipt::before { content: \"\"; position: absolute; left: -1px; right: -1px; top: -7px; height: 7px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0h12L6 7z' fill='%23cfdae6'/%3E%3C/svg%3E\") repeat-x; } .ds-receipt ol { list-style: none; margin: 0; padding: 0; font-size: var(--t-label); line-height: 1.75; } .ds-receipt li { display: grid; grid-template-columns: 80px 80px minmax(0, 1fr); gap: 10px; white-space: nowrap; animation: ds-print .42s cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-receipt li b { color: var(--color-stamp-ink); } .ds-receipt .hop { text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); } .ds-receipt .txt { overflow: hidden; text-overflow: ellipsis; color: var(--color-ink); } .ds-receipt li.seeded, .ds-receipt li.seeded b, .ds-receipt li.seeded .txt { animation: none; color: var(--color-muted); } @keyframes ds-print { from { clip-path: inset(0 100% 0 0); transform: translateY(6px); } to { clip-path: inset(0 0 0 0); transform: none; } }"
+    },
+    {
+      "name": "Dispatch Slip",
+      "kind": "card",
+      "description": "Torn-edge method example with a reference line linking to its case.",
+      "html": "<div class=\"ds-slip\"><div class=\"ref\"><span>Exemple · N° 002</span><a href=\"#\">Voir le cas →</a></div><p>Le modèle choisit l'outil ; le code exécute la requête.</p></div>",
+      "css": ".ds-slip { position: relative; max-width: 60ch; margin-top: 7px; background: var(--color-form); border: 1px solid var(--color-rule); border-top: 0; padding: 14px 16px 12px; font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.6; color: var(--color-ink); } .ds-slip::before { content: \"\"; position: absolute; left: -1px; right: -1px; top: -7px; height: 7px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0h12L6 7z' fill='%23cfdae6'/%3E%3C/svg%3E\") repeat-x; } .ds-slip .ref { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--color-muted); text-transform: uppercase; letter-spacing: .08em; font-size: var(--t-stamp); } .ds-slip .ref a { color: var(--color-stamp-ink); text-decoration: none; font-weight: 700; } .ds-slip .ref a:hover { text-decoration: underline; } .ds-slip .ref a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; } .ds-slip p { margin: 0; }"
     }
   ],
   "narrative": {
     "northStar": "Pneumatique",
-    "overview": "The site is the Paris pneumatic tube post. An agent run is a message dropped into the tube, routed bureau to bureau, stamped with the time at every hop, and delivered with its sources. Every surface is cut from that one world: the page is petit-bleu card stock with a faint paper grain, panels are the lighter message form with ruled writing lines, ink is postal navy, and the only warm color is the vermilion of a cancel stamp. Systems are never shown as boxes and arrows; they are tube maps with double-ruled tubes and round bureaux, and the hero map runs live.\n\nDensity is editorial and ruled, not airy. Content sits in long horizontal registers separated by hairline rules, each row hung off a 120px number column (N° 01, I., 01) set in typewriter mono. Hierarchy comes from a heavy slab display face against a plain grotesk, and from rule weight (2px ink rule opens a list, 1px blue rule divides rows), never from shadow, gradient or tint.\n\nMotion belongs to the post: a capsule that dispatches sharply and arrives softly, stamps that land with a press, cards slid onto the desk. The capsule loop on the home map is the site's only perpetual motion. Everything has a reduced-motion state that shows the settled result, not a lesser animation.",
+    "overview": "The site is the Paris pneumatic tube post. An agent run is a message dropped into the tube, routed bureau to bureau, stamped with the time at every hop, and delivered with its sources. Every surface is cut from that one world: the page is petit-bleu card stock with a faint paper grain, panels are the lighter message form with ruled writing lines, ink is postal navy, and the only warm color is the vermilion of a cancel stamp. Systems are never shown as boxes and arrows; they are tube maps with double-ruled tubes and round bureaux, and the hero map runs live.\n\nDensity is editorial and ruled, not airy. Content sits in long horizontal registers separated by hairline rules, each row hung off a 120px number column (N° 01, I., 01) set in typewriter mono. Hierarchy comes from a heavy slab display face against a plain grotesk, and from rule weight (2px ink rule opens a list, 1px blue rule divides rows), never from shadow, gradient or tint.\n\nMotion belongs to the post: capsules that dispatch sharply and arrive softly, stamps that land with a press and print with real ink, a trace receipt that prints a line per hop, cards slid onto the desk. The capsule run on the home map is the site's only perpetual motion. Everything has a reduced-motion state that shows the settled result, not a lesser animation.",
     "keyCharacteristics": [
       "Flat paper surfaces, separated by rules; no decorative shadow, no gradient, no rounded card grid.",
       "Three-face type system: slab display, grotesk body, typewriter mono for every time, number and piece of metadata.",
-      "Vermilion is a stamp, never a theme color.",
+      "Vermilion is a stamp, never a theme color; stamps are inked, not vector-clean.",
       "Diagrams are tube maps drawn in one shared SVG grammar.",
       "Letter cards are a plain header field for the name over a 34px ruled block; text in the ruled block sits on the lines."
     ],
@@ -327,6 +381,11 @@
         "section": "colors"
       },
       {
+        "name": "The Legible Vermilion Rule",
+        "body": "Text in vermilion is always Vermilion Ink (#a82a16); Cancel Vermilion (#c8361f) is for strokes, rings and marker discs only.",
+        "section": "colors"
+      },
+      {
         "name": "The Same-Sheet Tube Rule",
         "body": "A tube's inner channel is always the color of the sheet beneath it (card on the page, form inside a plate or preview), so the double rule reads as a hollow tube, not a striped line.",
         "section": "colors"
@@ -334,6 +393,11 @@
       {
         "name": "The Clerk's Hand Rule",
         "body": "Every time, date, number, version, address key and N° is set in Courier Prime with tabular figures. Prose never carries a number in the grotesk when it is data.",
+        "section": "typography"
+      },
+      {
+        "name": "The French Typesetting Rule",
+        "body": "French copy gets a non-breaking space before : ; ? ! and inside « » (applied by the shared translation helper, never typed by hand); kerning is on, optical sizing is auto, and prose hangs its punctuation.",
         "section": "typography"
       },
       {
@@ -358,6 +422,8 @@
       "Do hang new home-page registers off the 120px number column with a 24px gap, opening lists with a 2px ink rule and dividing rows with 1px ruled-blue rules.",
       "Do keep letter-card body text on the 34px ruled lines, and keep the display name in the plain header field above them.",
       "Do turn an action whose file is missing into a request (mailto) rather than a dead link.",
+      "Do set vermilion text in Vermilion Ink (#a82a16) and keep Cancel Vermilion (#c8361f) for strokes and rings.",
+      "Do print stamps through the shared `#ink` filter.",
       "Do render missing facts as the vermilion TODO stamp (\"À compléter\" / \"To fill in\"), never as a placeholder number.",
       "Do give every motion a settled reduced-motion state that shows the end result.",
       "Do match a tube's inner channel to the sheet it sits on."
@@ -367,7 +433,8 @@
       "Don't add drop shadows, gradients or rounded card grids; panels are flat message forms with a 1px rule.",
       "Don't round rectangular containers or buttons; roundness is reserved for bureaux, markers, the capsule and the cancel.",
       "Don't use generic icon glyphs; icons are drawn at a single 1.75 stroke on a 16px grid, and legends use the map's own pieces.",
-      "Don't add a second perpetual animation; the hero capsule is the only loop.",
+      "Don't add a second perpetual animation; the hero capsule run is the only loop.",
+      "Don't hide content behind a scroll cue unless the motion gate is on; content is visible by default.",
       "Don't shrink diagrams below legibility on small screens; keep a 700px minimum and scroll the plate sideways."
     ]
   }

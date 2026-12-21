@@ -31,7 +31,7 @@ Success is a visitor who (1) opens a case study, then (2) downloads the CV or ma
 
 An engineer with 3+ years on generative AI systems in production who designs and industrialises them end to end: LangGraph multi-agent systems, MCP, hybrid and multimodal RAG with cited sources, evaluation datasets tracked in MLflow, and the FastAPI / Docker / Kubernetes / CI/CD around them. The claim the site has to prove is "I build agentic AI systems that answer with sources", backed by architecture, trade-offs and evaluation rather than adjectives.
 
-**Current role:** AI Engineer · AI Agents & RAG at **CACEIS** (Paris). It is shown in the hero and profile, **not** as an entry in the experience timeline. Start date not recorded; ask before displaying one.
+**Current role:** AI Engineer · AI Agents & RAG at **CACEIS** (Paris), since November 2026. Shown in the hero and profile, and (since 2026-12-21, at the user's request) as the top entry of the experience timeline. The Key2China freelance entry is titled "Freelance", with Key2China named as the client.
 
 **Availability:** not looking for a new role. Status line: "At CACEIS · open to talk". The /about page's "what I'm looking for" becomes "what I'm interested in".
 
@@ -66,7 +66,7 @@ Binding constraints from BRIEF.md (recorded as given; the visual world itself is
 
 All from BRIEF.md, which wins over the CV:
 
-- **Experience timeline:** Key2China, Amsterdam (remote), AI Engineer: Agentic AI, RAG & LLMs, freelance, Nov 2025 – Oct 2026 · EFREI, Paris, AI Engineer, Apr – Sep 2025 · CESI, Strasbourg, Data Scientist / Researcher, internship, Mar – Aug 2024 · ITEXC, Algiers, Backend Developer, full-time, Feb 2022 – Feb 2024.
+- **Experience timeline:** CACEIS, Paris, AI Engineer · AI Agents & RAG, Nov 2026 – present · Freelance (client Key2China), Amsterdam (remote), AI Engineer: Agentic AI, RAG & LLMs, Nov 2025 – Oct 2026 · EFREI, Paris, AI Engineer, Apr – Sep 2025 · CESI, Strasbourg, Data Scientist / Researcher, internship, Mar – Aug 2024 · ITEXC, Algiers, Backend Developer, full-time, Feb 2022 – Feb 2024.
 - **Case study A:** Key2China agentic market-intelligence assistant (Mistral Small 3.1 on vLLM, LangGraph, MCP, SQL agent on read-only views, multimodal ingestion, Qdrant hybrid + rerank, MLflow evaluation, on-prem FastAPI/Docker, sole AI engineer in a team of 7).
 - **Case study B:** EFREI text-to-3D multi-agent system (LangGraph, Pydantic shared state, bpy tools, Trimesh mesh validation, FastAPI/Docker).
 - **Case study C:** Coachin, a voice AI fitness coach (personal; github.com/AmerKone/Coachin): Whisper, LLM agent with 10 tools, RAG on Pinecone, guardrails, 137 tests, Docker on AWS.

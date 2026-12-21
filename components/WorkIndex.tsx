@@ -37,8 +37,14 @@ export default function WorkIndex({ lang }: { lang: Lang }) {
         // keep the card on screen: it flips to the left of the cursor near the edge
         const w = 380;
         const left = e.clientX + 28 + w > window.innerWidth ? e.clientX - w - 28 : e.clientX + 28;
+        const top = Math.min(e.clientY - 60, window.innerHeight - 340);
         x.set(left);
-        y.set(Math.min(e.clientY - 60, window.innerHeight - 340));
+        y.set(top);
+        // the first time the card appears it lands at the cursor; it only springs while following
+        if (hover == null) {
+          sx.jump(left);
+          sy.jump(top);
+        }
       }}
       onPointerLeave={() => setHover(null)}
     >

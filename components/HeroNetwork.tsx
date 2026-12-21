@@ -65,7 +65,8 @@ export default function HeroNetwork({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!layout || !reduced) return;
     const time = nowInParis().hms;
-    const all = ["rag", "sql", "mcp"];
+    // the settled run is five lines, so it fits the receipt whole: drop-off, route, two branches, answer
+    const all = ["rag", "sql"];
     setStamps(hero.desktop.nodes.map((n) => ({ id: n.id, time, run: 0 })));
     setLines(["user", "orch", ...all, "ans"].map((id) => ({ key: id, time, id, text: nodeText(id, id === "orch" ? all : undefined) })).slice(-RECEIPT_LINES));
     setTargets([]);
